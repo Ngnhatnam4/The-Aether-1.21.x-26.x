@@ -2,12 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "category": "misc",
   "ingredients": [
-    {
-      "tag": "minecraft:banners"
-    },
-    {
-      "item": "aether:swet_cape"
-    }
+    "#minecraft:banners",
+    "aether:swet_cape"
   ],
   "result": {
     "components": {

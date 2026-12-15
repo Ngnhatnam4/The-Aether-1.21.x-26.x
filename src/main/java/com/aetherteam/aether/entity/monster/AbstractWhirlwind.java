@@ -17,7 +17,7 @@ import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
-import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -76,17 +76,17 @@ public abstract class AbstractWhirlwind extends Mob {
     }
 
     /**
-     * Whirlwinds can spawn if {@link Mob#checkMobSpawnRules(EntityType, LevelAccessor, MobSpawnType, BlockPos, RandomSource)} is true,
+     * Whirlwinds can spawn if {@link Mob#checkMobSpawnRules(EntityType, LevelAccessor, EntitySpawnReason, BlockPos, RandomSource)} is true,
      * if they are spawning at a light level above 12, and if the difficulty isn't peaceful.
      *
      * @param whirlwind The {@link AbstractWhirlwind} {@link EntityType}.
      * @param level     The {@link LevelAccessor}.
-     * @param reason    The {@link MobSpawnType} reason.
+     * @param reason    The {@link EntitySpawnReason} reason.
      * @param pos       The spawn {@link BlockPos}.
      * @param random    The {@link RandomSource}.
      * @return Whether this entity can spawn, as a {@link Boolean}.
      */
-    public static boolean checkWhirlwindSpawnRules(EntityType<? extends AbstractWhirlwind> whirlwind, LevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static boolean checkWhirlwindSpawnRules(EntityType<? extends AbstractWhirlwind> whirlwind, LevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         return Mob.checkMobSpawnRules(whirlwind, level, reason, pos, random)
                 && level.getRawBrightness(pos, 0) > 12
                 && level.getDifficulty() != Difficulty.PEACEFUL;
@@ -180,22 +180,22 @@ public abstract class AbstractWhirlwind extends Mob {
                 List<ItemStack> list = lootTable.getRandomItems(parameters);
                 for (ItemStack itemstack : list) {
                     serverLevel.playSound(null, this.blockPosition(), AetherSoundEvents.ENTITY_WHIRLWIND_DROP.get(), SoundSource.HOSTILE, 0.5F, 1.0F);
-                    this.spawnAtLocation(itemstack, 1);
+                    this.spawnAtLocation(serverLevel, itemstack, 1);
                 }
             }
         }
     }
 
     @Override
-    public boolean hurt(DamageSource source, float damage) {
+    public boolean hurtServer(ServerLevel level, DamageSource damageSource, float amount) {
         return false;
     }
 
     /**
-     * [CODE COPY] - {@link Entity#kill()}.
+     * [CODE COPY] - {@link Entity#kill(ServerLevel)}.
      */
     @Override
-    public void kill() {
+    public void kill(ServerLevel level) {
         this.remove(Entity.RemovalReason.KILLED);
         this.gameEvent(GameEvent.ENTITY_DIE);
     }

@@ -110,8 +110,8 @@ public class Moa extends MountableAnimal implements WingedBird {
         this.goalSelector.addGoal(4, new FallingRandomStrollGoal(this, 0.35));
         this.goalSelector.addGoal(5, new LookAtPlayerGoal(this, Player.class, 6.0F));
         this.goalSelector.addGoal(6, new RandomLookAroundGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Swet.class, false, (livingEntity) -> this.getFollowing() == null && this.isPlayerGrown() && !this.isBaby() && livingEntity instanceof Swet swet && !swet.isFriendly()));
-        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AechorPlant.class, false, (livingEntity) -> this.getFollowing() == null && this.isPlayerGrown() && !this.isBaby()));
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Swet.class, false, (livingEntity, serverLevel) -> this.getFollowing() == null && this.isPlayerGrown() && !this.isBaby() && livingEntity instanceof Swet swet && !swet.isFriendly()));
+        this.targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, AechorPlant.class, false, (livingEntity, serverLevel) -> this.getFollowing() == null && this.isPlayerGrown() && !this.isBaby()));
     }
 
     @Override
@@ -148,12 +148,12 @@ public class Moa extends MountableAnimal implements WingedBird {
      *
      * @param level      The {@link ServerLevelAccessor} where the entity is spawned.
      * @param difficulty The {@link DifficultyInstance} of the game.
-     * @param reason     The {@link MobSpawnType} reason.
+     * @param reason     The {@link EntitySpawnReason} reason.
      * @param spawnData  The {@link SpawnGroupData}.
      * @return The {@link SpawnGroupData} to return.
      */
     @Override
-    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, MobSpawnType reason, @Nullable SpawnGroupData spawnData) {
+    public SpawnGroupData finalizeSpawn(ServerLevelAccessor level, DifficultyInstance difficulty, EntitySpawnReason reason, @Nullable SpawnGroupData spawnData) {
         this.generateMoaUUID();
         if (spawnData == null) { // Disallow baby Moas from spawning in spawn groups.
             spawnData = new AgeableMob.AgeableMobGroupData(false);
@@ -232,8 +232,8 @@ public class Moa extends MountableAnimal implements WingedBird {
                         if (eggLayEvent.getSound() != null) {
                             this.playSound(eggLayEvent.getSound(), eggLayEvent.getVolume(), eggLayEvent.getPitch());
                         }
-                        if (eggLayEvent.getItem() != null) {
-                            this.spawnAtLocation(eggLayEvent.getItem());
+                        if (eggLayEvent.getItem() != null && this.level() instanceof ServerLevel serverLevel) {
+                            this.spawnAtLocation(serverLevel, eggLayEvent.getItem());
                         }
                     }
                 }
@@ -372,7 +372,7 @@ public class Moa extends MountableAnimal implements WingedBird {
                 this.setSitting(!this.isSitting());
                 this.spawnExplosionParticle();
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         } else if (!this.level().isClientSide() && this.isPlayerGrown() && this.isBaby() && this.isHungry() && this.getAmountFed() < 3 && itemStack.is(AetherTags.Items.MOA_FOOD_ITEMS)) { // Feeds a hungry baby Moa.
             if (!player.getAbilities().instabuild) {
                 itemStack.shrink(1);
@@ -395,7 +395,7 @@ public class Moa extends MountableAnimal implements WingedBird {
                 itemStack.shrink(1);
             }
             this.heal(5.0F);
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         } else {
             return super.mobInteract(player, hand);
         }
@@ -447,6 +447,16 @@ public class Moa extends MountableAnimal implements WingedBird {
     @Nullable
     public ResourceKey<MoaType> getMoaTypeKey() {
         return AetherMoaTypes.getResourceKey(this.level().registryAccess(), this.getEntityData().get(DATA_MOA_TYPE_ID));
+    }
+
+    @Nullable
+    public ResourceLocation getMoaTypeTexture() {
+        return this.getMoaType().moaTexture();
+    }
+
+    @Nullable
+    public ResourceLocation getMoaTypeSaddleTexture() {
+        return this.getMoaType().saddleTexture();
     }
 
     /**
@@ -850,14 +860,6 @@ public class Moa extends MountableAnimal implements WingedBird {
     @Override
     public Vec3 getPassengerRidingPosition(Entity entity) {
         return this.isSitting() ? super.getPassengerRidingPosition(entity).add(0, -0.575, 0) : super.getPassengerRidingPosition(entity).add(0, -0.65, 0);
-    }
-
-    /**
-     * @return The float for the Moa's hitbox scaling. Set to a flat value, as Moa hitbox scaling is handled by {@link Moa#getDimensions(Pose)}.
-     */
-    @Override
-    public float getScale() {
-        return 1.0F;
     }
 
     /**

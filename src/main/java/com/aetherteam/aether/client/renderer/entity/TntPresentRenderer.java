@@ -1,6 +1,7 @@
 package com.aetherteam.aether.client.renderer.entity;
 
 import com.aetherteam.aether.block.AetherBlocks;
+import com.aetherteam.aether.client.renderer.entity.state.TntPresentRenderState;
 import com.aetherteam.aether.entity.block.TntPresent;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -15,7 +16,7 @@ import net.minecraft.world.inventory.InventoryMenu;
 /**
  * [CODE COPY] - {@link net.minecraft.client.renderer.entity.TntRenderer}.
  */
-public class TntPresentRenderer extends EntityRenderer<TntPresent> {
+public class TntPresentRenderer extends EntityRenderer<TntPresent, TntPresentRenderState> {
     private final BlockRenderDispatcher blockRenderer;
 
     public TntPresentRenderer(EntityRendererProvider.Context context) {
@@ -25,11 +26,22 @@ public class TntPresentRenderer extends EntityRenderer<TntPresent> {
     }
 
     @Override
-    public void render(TntPresent present, float entityYaw, float partialTicks, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
+    public TntPresentRenderState createRenderState() {
+        return new TntPresentRenderState();
+    }
+
+    @Override
+    public void extractRenderState(TntPresent entity, TntPresentRenderState reusedState, float partialTick) {
+        super.extractRenderState(entity, reusedState, partialTick);
+        reusedState.fuse = entity.getFuse();
+    }
+
+    @Override
+    public void render(TntPresentRenderState renderState, PoseStack poseStack, MultiBufferSource buffer, int packedLight) {
         poseStack.pushPose();
         poseStack.translate(0.0, 0.5, 0.0);
-        if ((float) present.getFuse() - partialTicks + 1.0F < 10.0F) {
-            float f = 1.0F - ((float) present.getFuse() - partialTicks + 1.0F) / 10.0F;
+        if ((float) renderState.fuse - renderState.partialTick + 1.0F < 10.0F) {
+            float f = 1.0F - ((float) renderState.fuse - renderState.partialTick + 1.0F) / 10.0F;
             f = Mth.clamp(f, 0.0F, 1.0F);
             f = Mth.square(f);
             f = Mth.square(f);
@@ -37,13 +49,12 @@ public class TntPresentRenderer extends EntityRenderer<TntPresent> {
             poseStack.scale(f1, f1, f1);
         }
         poseStack.translate(-0.5, -0.5, -0.5);
-        TntMinecartRenderer.renderWhiteSolidBlock(this.blockRenderer, AetherBlocks.PRESENT.get().defaultBlockState(), poseStack, buffer, packedLight, present.getFuse() / 5 % 2 == 0);
+        TntMinecartRenderer.renderWhiteSolidBlock(this.blockRenderer, AetherBlocks.PRESENT.get().defaultBlockState(), poseStack, buffer, packedLight, renderState.fuse / 5 % 2 == 0);
         poseStack.popPose();
-        super.render(present, entityYaw, partialTicks, poseStack, buffer, packedLight);
+        super.render(renderState, poseStack, buffer, packedLight);
     }
 
-    @Override
-    public ResourceLocation getTextureLocation(TntPresent present) {
+    public ResourceLocation getTextureLocation(TntPresentRenderState renderState) {
         return InventoryMenu.BLOCK_ATLAS;
     }
 }

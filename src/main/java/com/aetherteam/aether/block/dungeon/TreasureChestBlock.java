@@ -29,7 +29,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
-import net.minecraft.world.level.block.state.properties.DirectionProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.pathfinder.PathComputationType;
@@ -45,7 +45,7 @@ import java.util.function.Supplier;
  */
 public class TreasureChestBlock extends AbstractChestBlock<TreasureChestBlockEntity> implements SimpleWaterloggedBlock {
     public static final MapCodec<TreasureChestBlock> CODEC = simpleCodec(TreasureChestBlock::new);
-    public static final DirectionProperty FACING = HorizontalDirectionalBlock.FACING;
+    public static final EnumProperty<Direction> FACING = HorizontalDirectionalBlock.FACING;
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     protected static final VoxelShape SHAPE = Block.box(1.0, 0.0, 1.0, 15.0, 14.0, 15.0);
 
@@ -113,23 +113,23 @@ public class TreasureChestBlock extends AbstractChestBlock<TreasureChestBlockEnt
             if (!treasureChestBlockEntity.getLocked()) {
                 if (level.isClientSide()) {
                     return InteractionResult.SUCCESS;
-                } else {
+                } else if (level instanceof ServerLevel serverLevel) {
                     MenuProvider menuprovider = this.getMenuProvider(state, level, pos);
                     if (menuprovider != null) {
                         player.openMenu(menuprovider);
                         player.awardStat(Stats.CUSTOM.get(Stats.OPEN_CHEST));
-                        PiglinAi.angerNearbyPiglins(player, true);
+                        PiglinAi.angerNearbyPiglins(serverLevel, player, true);
                     }
 
                     return InteractionResult.CONSUME;
                 }
             }
         }
-        return InteractionResult.sidedSuccess(level.isClientSide());
+        return InteractionResult.SUCCESS;
     }
 
     @Override
-    protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (blockEntity instanceof TreasureChestBlockEntity treasureChestBlockEntity) {
             ResourceLocation kind = treasureChestBlockEntity.getKind();
@@ -143,13 +143,13 @@ public class TreasureChestBlock extends AbstractChestBlock<TreasureChestBlockEnt
                         if (!player.getAbilities().instabuild) {
                             stack.shrink(1);
                         }
-                        return ItemInteractionResult.sidedSuccess(level.isClientSide());
+                        return InteractionResult.SUCCESS;
                     }
                 }
                 player.displayClientMessage(Component.translatable(kind.getNamespace() + "." + kind.getPath() + "_treasure_chest_locked"), true);
             }
         }
-        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        return InteractionResult.PASS;
     }
 
     @Override
@@ -203,7 +203,7 @@ public class TreasureChestBlock extends AbstractChestBlock<TreasureChestBlockEnt
                 return 0.0F;
             } else {
                 int i = EventHooks.doPlayerHarvestCheck(player, state, level, pos) ? 30 : 100;
-                return player.getDigSpeed(state, pos) / f / (float) i;
+                return player.getDestroySpeed(state, pos) / f / (float) i;
             }
         }
         return super.getDestroyProgress(state, player, level, pos);
@@ -278,10 +278,10 @@ public class TreasureChestBlock extends AbstractChestBlock<TreasureChestBlockEnt
     }
 
     @Override
-    public BlockState updateShape(BlockState state, Direction direction, BlockState facingState, LevelAccessor level, BlockPos currentPos, BlockPos facingPos) {
+    protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess scheduledTickAccess, BlockPos pos, Direction direction, BlockPos neighborPos, BlockState neighborState, RandomSource random) {
         if (state.getValue(WATERLOGGED)) {
-            level.scheduleTick(currentPos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
+            scheduledTickAccess.scheduleTick(pos, Fluids.WATER, Fluids.WATER.getTickDelay(level));
         }
-        return super.updateShape(state, direction, facingState, level, currentPos, facingPos);
+        return super.updateShape(state, level, scheduledTickAccess, pos, direction, neighborPos, neighborState, random);
     }
 }

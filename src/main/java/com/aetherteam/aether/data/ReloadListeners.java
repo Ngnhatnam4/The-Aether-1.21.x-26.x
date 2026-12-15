@@ -10,6 +10,7 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.SimpleJsonResourceReloadListener;
+import net.minecraft.util.ExtraCodecs;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
@@ -25,11 +26,9 @@ public class ReloadListeners {
         event.addListener(new BannerReloadListener());
     }
 
-    public static class RecipeReloadListener extends SimpleJsonResourceReloadListener {
-        public static final Gson GSON_INSTANCE = new GsonBuilder().create();
-
+    public static class RecipeReloadListener extends SimpleJsonResourceReloadListener<JsonElement> {
         public RecipeReloadListener() {
-            super(GSON_INSTANCE, Registries.elementsDirPath(Registries.RECIPE));
+            super(ExtraCodecs.JSON, Registries.elementsDirPath(Registries.RECIPE));
         }
 
         /**
@@ -42,11 +41,9 @@ public class ReloadListeners {
         }
     }
 
-    public static class BannerReloadListener extends SimpleJsonResourceReloadListener {
-        public static final Gson GSON_INSTANCE = new GsonBuilder().create();
-
+    public static class BannerReloadListener extends SimpleJsonResourceReloadListener<JsonElement> {
         public BannerReloadListener() {
-            super(GSON_INSTANCE, Registries.elementsDirPath(Registries.BANNER_PATTERN));
+            super(ExtraCodecs.JSON, Registries.elementsDirPath(Registries.BANNER_PATTERN));
         }
 
         @Override

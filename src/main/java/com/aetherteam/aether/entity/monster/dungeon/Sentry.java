@@ -37,7 +37,7 @@ public class Sentry extends Slime {
         this.goalSelector.addGoal(2, new SentryAttackGoal(this));
         this.goalSelector.addGoal(3, new SentryRandomDirectionGoal(this));
         this.goalSelector.addGoal(5, new SentryKeepOnJumpingGoal(this));
-        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (entity) -> Math.abs(entity.getY() - this.getY()) <= 4.0));
+        this.targetSelector.addGoal(1, new NearestAttackableTargetGoal<>(this, Player.class, 10, true, false, (entity, serverLevel) -> Math.abs(entity.getY() - this.getY()) <= 4.0));
     }
 
     public static AttributeSupplier.Builder createMobAttributes() {
@@ -113,7 +113,7 @@ public class Sentry extends Slime {
      */
     protected void explodeAt(LivingEntity entity) {
         DamageSource damageSource = this.damageSources().mobAttack(this);
-        if (this.distanceToSqr(entity) < 1.5 && this.isAwake() && this.hasLineOfSight(entity) && entity.hurt(damageSource, 1.0F) && this.tickCount > 20 && this.isAlive()) {
+        if (this.distanceToSqr(entity) < 1.5 && this.isAwake() && this.hasLineOfSight(entity) && entity.hurtOrSimulate(damageSource, 1.0F) && this.tickCount > 20 && this.isAlive()) {
             entity.push(0.3, 0.4, 0.3);
             this.level().explode(this, this.getX(), this.getY(), this.getZ(), 1.0F, Level.ExplosionInteraction.MOB);
             this.playSound(SoundEvents.GENERIC_EXPLODE.value(), 1.0F, 0.2F * (this.getRandom().nextFloat() - this.getRandom().nextFloat()) + 1);

@@ -1,4 +1,4 @@
-// 1.21.1	2025-10-03T13:38:38.7675329	Tags for minecraft:item mod id aether
+// 1.21.3	2025-09-25T14:43:11.2272645	Tags for minecraft:item mod id aether
 688ae9828b941d1f6760e1e9d3126fac6b99608c data/aether/tags/item/accepted_music_discs.json
 b4d12513c8c0ef5b1fa6237ca7a1f25799c219a2 data/aether/tags/item/accessories.json
 99e752628cab3cfc3a63a53fa4d137f0f7f03936 data/aether/tags/item/accessories_capes.json
@@ -14,6 +14,12 @@ cd70d1f5f10c0f6f5aaa22bcd218352b3a14cb69 data/aether/tags/item/accessories_rings
 d520be56403df209dca245912dc672e8c5c3bf0e data/aether/tags/item/aether_dirt.json
 35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/aether/tags/item/aether_portal_activation_items.json
 f9a76a30f0eda4e77d73593fb077e89632e058ac data/aether/tags/item/angelic_blocks.json
+c5a26a067322c2b399964ab7cff330066442dc1d data/aether/tags/item/armors/chainmail.json
+27e204902976d8fe13a30a245c402b63e03d3ab5 data/aether/tags/item/armors/diamond.json
+4a86b6a6b50a249765e637a8e93fd0e09c01b1a7 data/aether/tags/item/armors/golden.json
+742d0809ac433cd781625e58646a272e91f056a5 data/aether/tags/item/armors/iron.json
+36993ba55cda15eac9dcc20de8261cb27ac1ec9d data/aether/tags/item/armors/leather.json
+1b94bea5746759a465c690884ea66a9506a55990 data/aether/tags/item/armors/netherite.json
 18251d0afdcea839b05c4fda1e9e16ce69410152 data/aether/tags/item/book_of_lore_materials.json
 d9dcb253fe96193998f03751892165ee5f5c1924 data/aether/tags/item/boss_doorway_dungeon_blocks.json
 d6782e9bdc660f763f8e94fed34e24252e78ba41 data/aether/tags/item/bronze_dungeon_loot.json
@@ -127,10 +133,8 @@ ae55992a015bc68477c240af9e2959c48fba8803 data/minecraft/tags/item/chest_armor.js
 33397c0e49ca28fad45a2f4fc1a5ceb3a01edfbd data/minecraft/tags/item/cluster_max_harvestables.json
 245b2653dfdca186ced11e198ca6194cb3eb67e9 data/minecraft/tags/item/dyeable.json
 afe7910871dbdae2920afc5c8a43fc14da5275b2 data/minecraft/tags/item/enchantable/bow.json
-18e42ae20627b29920defc1ae8afd2032e13c417 data/minecraft/tags/item/enchantable/durability.json
-addb62cbd712e3f83c6bbadcbfdf309dc0ee3cc3 data/minecraft/tags/item/enchantable/sword.json
+6464655eb2ed06e6af447fe2f0f4cdf103f6aa04 data/minecraft/tags/item/enchantable/durability.json
 9a36ac3385061ad6b0797bbde04d98c24c788ce2 data/minecraft/tags/item/enchantable/vanishing.json
-addb62cbd712e3f83c6bbadcbfdf309dc0ee3cc3 data/minecraft/tags/item/enchantable/weapon.json
 7cc99b499993ff43d1bec64e0297def0c92f4c2d data/minecraft/tags/item/foot_armor.json
 252219f81f3abde4bdebe512332bb483fefab9da data/minecraft/tags/item/fox_food.json
 7b309889aa4e92af4df62936f4a36677e23c52d3 data/minecraft/tags/item/hanging_signs.json

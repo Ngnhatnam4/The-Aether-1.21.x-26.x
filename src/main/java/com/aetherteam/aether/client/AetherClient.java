@@ -9,6 +9,7 @@ import com.aetherteam.aether.client.gui.screen.inventory.SunAltarScreen;
 import com.aetherteam.aether.client.gui.screen.menu.AetherReceivingLevelScreen;
 import com.aetherteam.aether.client.particle.AetherParticleTypes;
 import com.aetherteam.aether.client.renderer.AetherOverlays;
+import com.aetherteam.aether.client.renderer.AetherRenderStateModifiers;
 import com.aetherteam.aether.client.renderer.AetherRenderers;
 import com.aetherteam.aether.client.renderer.level.AetherRenderEffects;
 import com.aetherteam.aether.data.resources.registries.AetherDimensions;
@@ -18,6 +19,7 @@ import com.aetherteam.aether.inventory.menu.AetherMenuTypes;
 import com.aetherteam.aether.inventory.menu.LoreBookMenu;
 import com.aetherteam.aether.item.AetherItems;
 import com.aetherteam.aether.perk.CustomizationsOptions;
+import com.aetherteam.aether.recipe.book.AetherRecipeBookCategories;
 import com.aetherteam.nitrogen.event.listeners.TooltipListeners;
 import com.google.common.reflect.Reflection;
 import net.minecraft.client.Minecraft;
@@ -44,7 +46,7 @@ public class AetherClient {
     public static void clientInit(IEventBus bus) {
         bus.addListener(AetherClient::clientSetup);
         bus.addListener(AetherClient::registerSpectatorShaders);
-        bus.addListener(AetherClient::registerDimensionTransitionScreens);
+        bus.addListener(AetherClient::registerTeleportTransitionScreens);
 
         AetherClient.eventSetup(bus);
     }
@@ -105,7 +107,7 @@ public class AetherClient {
      */
     public static void registerLoreOverrides() {
         LoreBookMenu.addLoreEntryOverride(registryAccess -> stack -> stack.is(AetherItems.HAMMER_OF_KINGBDOGZ.get()) && stack.getHoverName().getString().equalsIgnoreCase("hammer of jeb"), "lore.item.aether.hammer_of_jeb");
-        LoreBookMenu.addLoreEntryOverride(registryAccess -> stack -> ItemStack.isSameItemSameComponents(stack, AetherItems.createSwetBannerItemStack(registryAccess.registryOrThrow(Registries.BANNER_PATTERN).asLookup())), "lore.item.aether.swet_banner");
+        LoreBookMenu.addLoreEntryOverride(registryAccess -> stack -> ItemStack.isSameItemSameComponents(stack, AetherItems.createSwetBannerItemStack(registryAccess.lookupOrThrow(Registries.BANNER_PATTERN))), "lore.item.aether.swet_banner");
     }
 
     public static void eventSetup(IEventBus neoBus) {
@@ -125,7 +127,7 @@ public class AetherClient {
         neoBus.addListener(AetherColorResolvers::registerBlockColor);
         neoBus.addListener(AetherColorResolvers::registerItemColor);
         neoBus.addListener(AetherKeys::registerKeyMappings);
-        neoBus.addListener(AetherRecipeCategories::registerRecipeCategories);
+        neoBus.addListener(AetherRecipeBookCategories::registerRecipeCategories);
         neoBus.addListener(AetherParticleTypes::registerParticleFactories);
         neoBus.addListener(AetherOverlays::registerOverlays);
         neoBus.addListener(AetherRenderers::registerEntityRenderers);
@@ -133,6 +135,7 @@ public class AetherClient {
         neoBus.addListener(AetherRenderers::addEntityLayers);
         neoBus.addListener(AetherRenderers::bakeModels);
         neoBus.addListener(AetherRenderEffects::registerRenderEffects);
+        neoBus.addListener(AetherRenderStateModifiers::registerRenderStateModifier);
     }
 
     /**
@@ -142,7 +145,7 @@ public class AetherClient {
         event.register(AetherEntityTypes.SUN_SPIRIT.get(), ResourceLocation.fromNamespaceAndPath(Aether.MODID, "shaders/post/sun_spirit.json"));
     }
 
-    public static void registerDimensionTransitionScreens(RegisterDimensionTransitionScreenEvent event) {
+    public static void registerTeleportTransitionScreens(RegisterDimensionTransitionScreenEvent event) {
         event.registerIncomingEffect(AetherDimensions.AETHER_LEVEL, AetherReceivingLevelScreen::new);
         event.registerOutgoingEffect(AetherDimensions.AETHER_LEVEL, AetherReceivingLevelScreen::new);
     }

@@ -5,6 +5,7 @@ import com.aetherteam.aether.attachment.AetherTimeAttachment;
 import com.aetherteam.aether.client.renderer.level.AetherSkyRenderEffects;
 import com.aetherteam.aether.data.resources.registries.AetherDimensions;
 import com.aetherteam.aether.item.EquipmentUtil;
+import com.aetherteam.aether.mixin.mixins.client.accessor.ClientLevelAccessor;
 import com.aetherteam.aether.mixin.mixins.common.accessor.LevelAccessor;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
@@ -80,7 +81,7 @@ public class DimensionClientHooks {
         if (camera.getEntity().level() instanceof ClientLevel clientLevel) {
             if (clientLevel.effects() instanceof AetherSkyRenderEffects) {
                 ClientLevel.ClientLevelData worldInfo = clientLevel.getLevelData();
-                double d0 = (camera.getPosition().y() - (double) clientLevel.getMinBuildHeight()) * worldInfo.getClearColorScale();
+                double d0 = (camera.getPosition().y() - (double) clientLevel.getMinY()) * worldInfo.getClearColorScale();
                 FogType fluidState = camera.getFluidInCamera();
                 if (d0 < 1.0 && fluidState != FogType.LAVA) {
                     if (d0 < 0.0) {
@@ -147,9 +148,9 @@ public class DimensionClientHooks {
         if (level != null && !Minecraft.getInstance().isPaused() && level.dimensionType().effectsLocation().equals(AetherDimensions.AETHER_DIMENSION_TYPE.location())) {
             AetherTimeAttachment data = level.getData(AetherDataAttachments.AETHER_TIME);
             if (!data.isTimeSynced()) {
-                LevelAccessor levelAccessor = (LevelAccessor) level;
-                if (levelAccessor.aether$getLevelData().getGameRules().getBoolean(GameRules.RULE_DAYLIGHT)) {
-                    level.setDayTime(data.tickTime(level) - 1); // The client always increments time by 1 every tick.
+                ClientLevelAccessor clientLevelAccessor = (ClientLevelAccessor) level;
+                if (clientLevelAccessor.aether$getTickDayTime()) {
+                    level.getLevelData().setDayTime(data.tickTime(level) - 1); // The client always increments time by 1 every tick.
                 }
             }
         }

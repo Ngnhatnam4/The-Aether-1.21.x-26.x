@@ -9,6 +9,8 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
@@ -65,22 +67,22 @@ public class Aerwhale extends FlyingMob {
     }
 
     /**
-     * Aerwhales can spawn if {@link Mob#checkMobSpawnRules(EntityType, LevelAccessor, MobSpawnType, BlockPos, RandomSource)} is true, if they aren't spawning in fluid,
+     * Aerwhales can spawn if {@link Mob#checkMobSpawnRules(EntityType, LevelAccessor, EntitySpawnReason, BlockPos, RandomSource)} is true, if they aren't spawning in fluid,
      * if they are spawning at a light level above 8, if they are spawning in view of the sky, and they spawn with a random chance of 1/40.
      *
      * @param aerwhale The {@link Aerwhale} {@link EntityType}.
      * @param level    The {@link LevelAccessor}.
-     * @param reason   The {@link MobSpawnType} reason.
+     * @param reason   The {@link EntitySpawnReason} reason.
      * @param pos      The spawn {@link BlockPos}.
      * @param random   The {@link RandomSource}.
      * @return Whether this entity can spawn, as a {@link Boolean}.
      */
-    public static boolean checkAerwhaleSpawnRules(EntityType<? extends Aerwhale> aerwhale, LevelAccessor level, MobSpawnType reason, BlockPos pos, RandomSource random) {
+    public static boolean checkAerwhaleSpawnRules(EntityType<? extends Aerwhale> aerwhale, LevelAccessor level, EntitySpawnReason reason, BlockPos pos, RandomSource random) {
         return Mob.checkMobSpawnRules(aerwhale, level, reason, pos, random)
                 && level.getFluidState(pos).is(Fluids.EMPTY)
                 && level.getRawBrightness(pos, 0) > 8
                 && EntityUtil.wholeHitboxCanSeeSky(level, pos, 1)
-                && (reason != MobSpawnType.NATURAL || random.nextInt(40) == 0);
+                && (reason != EntitySpawnReason.NATURAL || random.nextInt(40) == 0);
     }
 
     /**
@@ -139,7 +141,7 @@ public class Aerwhale extends FlyingMob {
                     if (f4 > 1.0F) {
                         f4 = 1.0F;
                     }
-                    this.walkAnimation.update(f4, 0.4F);
+                    this.walkAnimation.update(f4, 0.4F, 1.0F);
                 }
             } else {
                 super.travel(vector);
@@ -159,9 +161,9 @@ public class Aerwhale extends FlyingMob {
             player.startRiding(this);
             if (!this.level().isClientSide()) {
                 MutableComponent msg = Component.literal("Serenity is the queen of W(h)ales!!");
-                player.level().players().forEach(p -> p.sendSystemMessage(msg));
+                player.level().players().forEach(p -> ((ServerPlayer) p).sendSystemMessage(msg));
             }
-            return InteractionResult.sidedSuccess(this.level().isClientSide());
+            return InteractionResult.SUCCESS;
         }
         return super.mobInteract(player, hand);
     }
@@ -246,18 +248,19 @@ public class Aerwhale extends FlyingMob {
      * [CODE COPY] - {@link Animal#getBaseExperienceReward()}.
      */
     @Override
-    public int getBaseExperienceReward() {
-        return 1 + this.level().getRandom().nextInt(3);
+    public int getBaseExperienceReward(ServerLevel serverLevel) {
+        return 1 + serverLevel.getRandom().nextInt(3);
     }
 
-    /**
-     * @return An expanded {@link AABB} for render culling, so that Aerwhales don't de-render
-     * when their model is still in camera view while their bounding box isn't.
-     */
-    @Override
-    public AABB getBoundingBoxForCulling() {
-        return this.getBoundingBox().inflate(3.0);
-    }
+
+//    /**
+//     * @return An expanded {@link AABB} for render culling, so that Aerwhales don't de-render
+//     * when their model is still in camera view while their bounding box isn't.
+//     */
+//    @Override
+//    public AABB getBoundingBoxForCulling() {
+//        return this.getBoundingBox().inflate(3.0); //todo
+//    }
 
     /**
      * [CODE COPY] - {@link PathfinderMob#shouldStayCloseToLeashHolder()}.
@@ -329,7 +332,7 @@ public class Aerwhale extends FlyingMob {
             z += this.mob.getZ();
 
             // Make sure the mob doesn't fly out of the world.
-            y = Mth.clamp(y, this.mob.level().getMinBuildHeight(), this.mob.level().getMaxBuildHeight());
+            y = Mth.clamp(y, this.mob.level().getMinY(), this.mob.level().getMaxY());
 
             this.mob.getMoveControl().setWantedPosition(x, y, z, 1.0);
         }

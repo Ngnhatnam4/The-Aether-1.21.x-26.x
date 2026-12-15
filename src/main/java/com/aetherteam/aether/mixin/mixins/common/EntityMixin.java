@@ -8,6 +8,8 @@ import com.aetherteam.aether.world.LevelUtil;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.profiling.Profiler;
+import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Saddleable;
@@ -15,7 +17,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
@@ -24,6 +26,8 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import javax.annotation.Nullable;
+import java.util.List;
+import java.util.Set;
 
 @Mixin(Entity.class)
 public class EntityMixin {
@@ -40,7 +44,7 @@ public class EntityMixin {
         if (level instanceof ServerLevel serverLevel) {
             if (!AetherConfig.SERVER.disable_falling_to_overworld.get()) {
                 if (serverLevel.dimension() == LevelUtil.destinationDimension()) {
-                    if (entity.getY() <= serverLevel.getMinBuildHeight() && !entity.isPassenger()) {
+                    if (entity.getY() <= serverLevel.getMinY() && !entity.isPassenger()) {
                         if (entity instanceof Player || entity.isVehicle() || (entity instanceof Saddleable) && ((Saddleable) entity).isSaddled()) { // Checks if an entity is a player or a vehicle of a player.
                             entityFell(entity);
                         } else if (entity instanceof Projectile projectile && projectile.getOwner() instanceof Player) {
@@ -71,15 +75,12 @@ public class EntityMixin {
         if (minecraftserver != null) {
             ServerLevel destination = minecraftserver.getLevel(LevelUtil.returnDimension());
             if (destination != null && LevelUtil.returnDimension() != LevelUtil.destinationDimension()) {
-                serverLevel.getProfiler().push("aether_fall");
+                ProfilerFiller profiler = Profiler.get();
+                profiler.push("aether_fall");
                 entity.setPortalCooldown();
-                double vehicleOffset = 0.0;
-                if (entity.getVehicle() != null) {
-                    vehicleOffset = entity.getVehicle().getBbHeight();
-                }
-                DimensionTransition transition = new DimensionTransition(destination, new Vec3(entity.getX(), destination.getMaxBuildHeight() - entity.getBbHeight() - vehicleOffset, entity.getZ()), entity.getDeltaMovement(), entity.getYRot(), entity.getXRot(), false, DimensionTransition.DO_NOTHING);
-                Entity target = entity.changeDimension(transition);
-                serverLevel.getProfiler().pop();
+                TeleportTransition transition = new TeleportTransition(destination, new Vec3(entity.getX(), destination.getMaxY(), entity.getZ()), entity.getDeltaMovement(), entity.getYRot(), entity.getXRot(), Set.of(), TeleportTransition.DO_NOTHING);
+                Entity target = entity.teleport(transition);
+                profiler.pop();
                 if (target != null) {
                     if (target instanceof ServerPlayer) {
                         DimensionHooks.teleportationTimer = 500; // Sets a timer marking that the player teleported from falling out of the Aether.

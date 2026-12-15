@@ -1,7 +1,6 @@
 package com.aetherteam.aether.client.renderer;
 
 import com.aetherteam.aether.Aether;
-import com.aetherteam.aether.attachment.AetherPlayerAttachment;
 import com.aetherteam.aether.block.AetherBlocks;
 import com.aetherteam.aether.blockentity.AetherBlockEntityTypes;
 import com.aetherteam.aether.client.AetherClient;
@@ -23,23 +22,21 @@ import com.aetherteam.aether.client.renderer.player.layer.DeveloperGlowLayer;
 import com.aetherteam.aether.client.renderer.player.layer.PlayerHaloLayer;
 import com.aetherteam.aether.client.renderer.player.layer.PlayerWingsLayer;
 import com.aetherteam.aether.entity.AetherEntityTypes;
-import com.aetherteam.aether.entity.projectile.dart.EnchantedDart;
-import com.aetherteam.aether.entity.projectile.dart.GoldenDart;
-import com.aetherteam.aether.entity.projectile.dart.PoisonDart;
 import com.aetherteam.aether.item.AetherItems;
 import io.wispforest.accessories.api.client.AccessoriesRendererRegistry;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.*;
+import net.minecraft.client.model.geom.EntityModelSet;
+import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.renderer.blockentity.BedRenderer;
-import net.minecraft.client.renderer.blockentity.ChestRenderer;
 import net.minecraft.client.renderer.blockentity.HangingSignRenderer;
 import net.minecraft.client.renderer.blockentity.SignRenderer;
-import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.ThrownItemRenderer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
+import net.minecraft.client.renderer.entity.state.ArmorStandRenderState;
 import net.minecraft.client.resources.PlayerSkin;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.client.resources.model.ModelResourceLocation;
@@ -89,8 +86,8 @@ public class AetherRenderers {
         event.registerEntityRenderer(AetherEntityTypes.VALKYRIE_QUEEN.get(), ValkyrieQueenRenderer::new);
         event.registerEntityRenderer(AetherEntityTypes.SUN_SPIRIT.get(), SunSpiritRenderer::new);
 
-        event.registerEntityRenderer(AetherEntityTypes.SKYROOT_BOAT.get(), (context) -> new SkyrootBoatRenderer(context, false));
-        event.registerEntityRenderer(AetherEntityTypes.SKYROOT_CHEST_BOAT.get(), (context) -> new SkyrootBoatRenderer(context, true));
+        event.registerEntityRenderer(AetherEntityTypes.SKYROOT_BOAT.get(), (context) -> new SkyrootBoatRenderer(context, ModelLayers.OAK_BOAT, SkyrootBoatRenderer.SKYROOT_BOAT));
+        event.registerEntityRenderer(AetherEntityTypes.SKYROOT_CHEST_BOAT.get(), (context) -> new SkyrootBoatRenderer(context, ModelLayers.OAK_CHEST_BOAT, SkyrootBoatRenderer.SKYROOT_CHEST_BOAT));
         event.registerEntityRenderer(AetherEntityTypes.CLOUD_MINION.get(), CloudMinionRenderer::new);
         event.registerEntityRenderer(AetherEntityTypes.COLD_PARACHUTE.get(), (context) -> new ParachuteRenderer(context, AetherBlocks.COLD_AERCLOUD));
         event.registerEntityRenderer(AetherEntityTypes.GOLDEN_PARACHUTE.get(), (context) -> new ParachuteRenderer(context, AetherBlocks.GOLDEN_AERCLOUD));
@@ -116,18 +113,25 @@ public class AetherRenderers {
     public static void registerLayerDefinitions(EntityRenderersEvent.RegisterLayerDefinitions event) {
         event.registerLayerDefinition(AetherModelLayers.SKYROOT_BED_FOOT, BedRenderer::createFootLayer);
         event.registerLayerDefinition(AetherModelLayers.SKYROOT_BED_HEAD, BedRenderer::createHeadLayer);
-        event.registerLayerDefinition(AetherModelLayers.CHEST_MIMIC, ChestRenderer::createSingleBodyLayer);
+        event.registerLayerDefinition(AetherModelLayers.CHEST_MIMIC, ChestModel::createSingleBodyLayer);
 
         event.registerLayerDefinition(AetherModelLayers.PHYG, () -> PigModel.createBodyLayer(CubeDeformation.NONE));
         event.registerLayerDefinition(AetherModelLayers.PHYG_WINGS, () -> QuadrupedWingsModel.createMainLayer(10.0F));
         event.registerLayerDefinition(AetherModelLayers.PHYG_SADDLE, () -> PigModel.createBodyLayer(new CubeDeformation(0.5F)));
+        event.registerLayerDefinition(AetherModelLayers.PHYG_BABY, () -> PigModel.createBodyLayer(CubeDeformation.NONE).apply(PigModel.BABY_TRANSFORMER));
+        event.registerLayerDefinition(AetherModelLayers.PHYG_BABY_SADDLE, () -> PigModel.createBodyLayer(new CubeDeformation(0.5F)).apply(PigModel.BABY_TRANSFORMER));
         event.registerLayerDefinition(AetherModelLayers.PHYG_HALO, () -> HaloModel.createLayer(3.0F, -4.0F, 12.0F, -6.0F));
         event.registerLayerDefinition(AetherModelLayers.FLYING_COW, CowModel::createBodyLayer);
         event.registerLayerDefinition(AetherModelLayers.FLYING_COW_WINGS, () -> QuadrupedWingsModel.createMainLayer(0.0F));
         event.registerLayerDefinition(AetherModelLayers.FLYING_COW_SADDLE, CowModel::createBodyLayer);
-        event.registerLayerDefinition(AetherModelLayers.SHEEPUFF, SheepuffModel::createBodyLayer);
+        event.registerLayerDefinition(AetherModelLayers.FLYING_COW_BABY, () -> CowModel.createBodyLayer().apply(CowModel.BABY_TRANSFORMER));
+        event.registerLayerDefinition(AetherModelLayers.FLYING_COW_BABY_SADDLE, () -> CowModel.createBodyLayer().apply(CowModel.BABY_TRANSFORMER));
+        event.registerLayerDefinition(AetherModelLayers.SHEEPUFF, () -> SheepuffModel.createBodyLayer().apply(SheepModel.BABY_TRANSFORMER));
         event.registerLayerDefinition(AetherModelLayers.SHEEPUFF_WOOL, () -> SheepuffWoolModel.createFurLayer(new CubeDeformation(1.75F), 0.0F));
         event.registerLayerDefinition(AetherModelLayers.SHEEPUFF_WOOL_PUFFED, () -> SheepuffWoolModel.createFurLayer(new CubeDeformation(3.75F), 2.0F));
+        event.registerLayerDefinition(AetherModelLayers.SHEEPUFF_BABY, () -> SheepuffModel.createBodyLayer().apply(SheepModel.BABY_TRANSFORMER));
+        event.registerLayerDefinition(AetherModelLayers.SHEEPUFF_BABY_WOOL, () -> SheepuffWoolModel.createFurLayer(new CubeDeformation(1.75F), 0.0F).apply(SheepModel.BABY_TRANSFORMER));
+        event.registerLayerDefinition(AetherModelLayers.SHEEPUFF_BABY_WOOL_PUFFED, () -> SheepuffWoolModel.createFurLayer(new CubeDeformation(3.75F), 2.0F).apply(SheepModel.BABY_TRANSFORMER));
         event.registerLayerDefinition(AetherModelLayers.AERBUNNY, AerbunnyModel::createBodyLayer);
         event.registerLayerDefinition(AetherModelLayers.MOA, () -> MoaModel.createBodyLayer(CubeDeformation.NONE));
         event.registerLayerDefinition(AetherModelLayers.MOA_HAT, () -> MoaModel.createBodyLayer(new CubeDeformation(0.23F)));
@@ -154,8 +158,8 @@ public class AetherRenderers {
         event.registerLayerDefinition(AetherModelLayers.VALKYRIE_QUEEN_WINGS, () -> ValkyrieWingsModel.createMainLayer(4.5F, 2.5F));
         event.registerLayerDefinition(AetherModelLayers.SUN_SPIRIT, SunSpiritModel::createBodyLayer);
 
-        event.registerLayerDefinition(AetherModelLayers.SKYROOT_BOAT, BoatModel::createBodyModel);
-        event.registerLayerDefinition(AetherModelLayers.SKYROOT_CHEST_BOAT, ChestBoatModel::createBodyModel);
+        event.registerLayerDefinition(AetherModelLayers.SKYROOT_BOAT, BoatModel::createBoatModel);
+        event.registerLayerDefinition(AetherModelLayers.SKYROOT_CHEST_BOAT, BoatModel::createChestBoatModel);
 
         event.registerLayerDefinition(AetherModelLayers.CLOUD_MINION, CloudMinionModel::createBodyLayer);
 
@@ -225,19 +229,19 @@ public class AetherRenderers {
      * @see AetherClient#eventSetup(IEventBus)
      */
     public static void addEntityLayers(EntityRenderersEvent.AddLayers event) {
-        EntityRenderDispatcher renderDispatcher = Minecraft.getInstance().getEntityRenderDispatcher();
+        EntityModelSet modelSet = Minecraft.getInstance().getEntityModels();
         for (PlayerSkin.Model type : event.getSkins()) {
             PlayerRenderer playerRenderer = event.getSkin(type);
             if (playerRenderer != null) {
                 playerRenderer.addLayer(new DeveloperGlowLayer<>(playerRenderer));
-                playerRenderer.addLayer(new DartLayer<>(renderDispatcher, playerRenderer, (entity) -> new GoldenDart(AetherEntityTypes.GOLDEN_DART.get(), entity.level()), AetherPlayerAttachment::getGoldenDartCount, 1.0F));
-                playerRenderer.addLayer(new DartLayer<>(renderDispatcher, playerRenderer, (entity) -> new PoisonDart(AetherEntityTypes.POISON_DART.get(), entity.level()), AetherPlayerAttachment::getPoisonDartCount, 2.0F));
-                playerRenderer.addLayer(new DartLayer<>(renderDispatcher, playerRenderer, (entity) -> new EnchantedDart(AetherEntityTypes.ENCHANTED_DART.get(), entity.level()), AetherPlayerAttachment::getEnchantedDartCount, 3.0F));
-                playerRenderer.addLayer(new PlayerHaloLayer<>(playerRenderer, Minecraft.getInstance().getEntityModels()));
-                playerRenderer.addLayer(new PlayerWingsLayer<>(playerRenderer, Minecraft.getInstance().getEntityModels()));
+                playerRenderer.addLayer(new DartLayer<>(playerRenderer, modelSet, AetherRenderStateModifiers.GOLDEN_DART_COUNT, GoldenDartRenderer.GOLDEN_DART_TEXTURE, 1.0F));
+                playerRenderer.addLayer(new DartLayer<>(playerRenderer, modelSet, AetherRenderStateModifiers.ENCHANTED_DART_COUNT, GoldenDartRenderer.GOLDEN_DART_TEXTURE, 2.0F));
+                playerRenderer.addLayer(new DartLayer<>(playerRenderer, modelSet, AetherRenderStateModifiers.GOLDEN_DART_COUNT, GoldenDartRenderer.GOLDEN_DART_TEXTURE, 3.0F));
+                playerRenderer.addLayer(new PlayerHaloLayer<>(playerRenderer, modelSet));
+                playerRenderer.addLayer(new PlayerWingsLayer<>(playerRenderer, modelSet));
             }
         }
-        LivingEntityRenderer<ArmorStand, ArmorStandModel> renderer = event.getRenderer(EntityType.ARMOR_STAND);
+        LivingEntityRenderer<ArmorStand, ArmorStandRenderState, ArmorStandModel> renderer = event.getRenderer(EntityType.ARMOR_STAND);
         if (renderer != null) {
             renderer.addLayer(new ArmorStandCapeLayer(renderer));
         }

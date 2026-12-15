@@ -10,7 +10,7 @@ import net.minecraft.core.Position;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.stats.Stats;
 import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.Projectile;
@@ -21,8 +21,8 @@ import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.level.Level;
 
 public class HammerOfKingbdogzItem extends SwordItem implements ProjectileItem {
-    public HammerOfKingbdogzItem() {
-        super(AetherItemTiers.HAMMER_OF_KINGBDOGZ, new Item.Properties().rarity(AetherItems.AETHER_LOOT).attributes(SwordItem.createAttributes(AetherItemTiers.HAMMER_OF_KINGBDOGZ, 3.0F, -2.4F)));
+    public HammerOfKingbdogzItem(Properties properties) {
+        super(AetherItemTiers.HAMMER_OF_KINGBDOGZ, 3.0F, -2.4F, properties);
     }
 
     /**
@@ -31,14 +31,14 @@ public class HammerOfKingbdogzItem extends SwordItem implements ProjectileItem {
      * @param level  The {@link Level} of the user.
      * @param player The {@link Player} using this item.
      * @param hand   The {@link InteractionHand} in which the item is being used.
-     * @return Success (the item is swung). This is an {@link InteractionResultHolder InteractionResultHolder&lt;ItemStack&gt;}.
+     * @return Success (the item is swung). This is an {@link InteractionResult InteractionResult&lt;ItemStack&gt;}.
      */
     @Override
-    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+    public InteractionResult use(Level level, Player player, InteractionHand hand) {
         ItemStack heldStack = player.getItemInHand(hand);
         if (!level.isClientSide()) {
             if (!player.getAbilities().instabuild) {
-                player.getCooldowns().addCooldown(this, AetherConfig.SERVER.hammer_of_kingbdogz_cooldown.get());
+                player.getCooldowns().addCooldown(heldStack, AetherConfig.SERVER.hammer_of_kingbdogz_cooldown.get());
                 heldStack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
             }
             HammerProjectile hammerProjectile = new HammerProjectile(player, level);
@@ -50,7 +50,7 @@ public class HammerOfKingbdogzItem extends SwordItem implements ProjectileItem {
         }
         level.playLocalSound(player.getX(), player.getY(), player.getZ(), AetherSoundEvents.ITEM_HAMMER_OF_KINGBDOGZ_SHOOT.get(), SoundSource.PLAYERS, 1.0F, 1.0F / (player.getRandom().nextFloat() * 0.4F + 0.8F), false);
         player.awardStat(Stats.ITEM_USED.get(this));
-        return InteractionResultHolder.success(heldStack);
+        return InteractionResult.SUCCESS;
     }
 
     @Override

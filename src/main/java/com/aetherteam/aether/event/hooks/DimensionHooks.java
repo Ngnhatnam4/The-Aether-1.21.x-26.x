@@ -25,6 +25,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Relative;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.GameRules;
@@ -34,7 +35,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.material.FluidState;
 import net.minecraft.world.level.material.Fluids;
-import net.minecraft.world.level.portal.DimensionTransition;
+import net.minecraft.world.level.portal.TeleportTransition;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.entity.EntityTravelToDimensionEvent;
@@ -70,8 +71,8 @@ public class DimensionHooks {
                     if (server != null) {
                         ServerLevel aetherLevel = server.getLevel(AetherDimensions.AETHER_LEVEL);
                         if (aetherLevel != null && serverPlayer.level().dimension() == Level.OVERWORLD) {
-                            DimensionTransition transition = new DimensionTransition(aetherLevel, checkPositionsForInitialSpawn(aetherLevel, serverPlayer.blockPosition()).getCenter(), Vec3.ZERO, serverPlayer.getYRot(), serverPlayer.getXRot(), false, DimensionTransition.DO_NOTHING);
-                            if (serverPlayer.changeDimension(transition) != null) {
+                            TeleportTransition transition = new TeleportTransition(aetherLevel, checkPositionsForInitialSpawn(aetherLevel, serverPlayer.blockPosition()).getCenter(), Vec3.ZERO, serverPlayer.getYRot(), serverPlayer.getXRot(), Relative.union(Relative.DELTA, Relative.ROTATION), TeleportTransition.DO_NOTHING);
+                            if (serverPlayer.teleport(transition) != null) {
                                 serverPlayer.setRespawnPosition(AetherDimensions.AETHER_LEVEL, serverPlayer.blockPosition(), serverPlayer.getYRot(), true, false);
                                 aetherPlayer.setCanSpawnInAether(false); // Sets that the player has already spawned in the Aether.
                             }
@@ -88,7 +89,7 @@ public class DimensionHooks {
         if (!isSafe(level, origin)) {
             for (int i = 0; i <= 750; i += 5) {
                 for (Direction facing : Direction.Plane.HORIZONTAL) {
-                    BlockPos offsetPosition = origin.offset(facing.getNormal().multiply(i));
+                    BlockPos offsetPosition = origin.offset(facing.getUnitVec3i().multiply(i));
                     if (isSafeAround(level, offsetPosition)) {
                         return offsetPosition;
                     }
@@ -142,15 +143,15 @@ public class DimensionHooks {
                             Optional<AetherPortalShape> optional = AetherPortalShape.findEmptyAetherPortalShape(level, relativePos, Direction.Axis.X);
                             if (optional.isPresent()) {
                                 PacketDistributor.sendToAllPlayers(new PortalInteractPacket(player.getId(), hand == InteractionHand.MAIN_HAND));
-                                optional.get().createPortalBlocks();
+                                optional.get().createPortalBlocks(level);
                                 if (!player.isCreative()) {
                                     if (stack.getCount() > 1) {
                                         stack.shrink(1);
-                                        player.addItem(stack.hasCraftingRemainingItem() ? stack.getCraftingRemainingItem() : ItemStack.EMPTY);
+                                        player.addItem(stack.getCraftingRemainder());
                                     } else if (stack.isDamageableItem()) {
                                         stack.hurtAndBreak(1, player, LivingEntity.getSlotForHand(hand));
                                     } else {
-                                        player.setItemInHand(hand, stack.hasCraftingRemainingItem() ? stack.getCraftingRemainingItem() : ItemStack.EMPTY);
+                                        player.setItemInHand(hand, stack.getCraftingRemainder());
                                     }
                                 }
                                 return true;
@@ -181,7 +182,7 @@ public class DimensionHooks {
                         if ((level.dimension() == LevelUtil.returnDimension() || level.dimension() == LevelUtil.destinationDimension()) && !AetherConfig.SERVER.disable_aether_portal.get()) {
                             Optional<AetherPortalShape> optional = AetherPortalShape.findEmptyAetherPortalShape(level, pos, Direction.Axis.X);
                             if (optional.isPresent()) {
-                                optional.get().createPortalBlocks();
+                                optional.get().createPortalBlocks(levelAccessor);
                                 return true;
                             }
                         }
