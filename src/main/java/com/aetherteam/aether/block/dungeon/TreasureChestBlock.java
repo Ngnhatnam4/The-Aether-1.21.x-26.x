@@ -258,8 +258,8 @@ public class TreasureChestBlock extends AbstractChestBlock<TreasureChestBlockEnt
      */
     @SuppressWarnings("deprecation")
     @Override
-    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state) {
-        ItemStack stack = super.getCloneItemStack(level, pos, state);
+    public ItemStack getCloneItemStack(LevelReader level, BlockPos pos, BlockState state, boolean includeData, Player player) {
+        ItemStack stack = super.getCloneItemStack(level, pos, state, includeData);
         TreasureChestBlockEntity treasureChestBlockEntity = (TreasureChestBlockEntity) level.getBlockEntity(pos);
         if (treasureChestBlockEntity != null) {
             stack.applyComponents(treasureChestBlockEntity.collectComponents());
@@ -274,7 +274,7 @@ public class TreasureChestBlock extends AbstractChestBlock<TreasureChestBlockEnt
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        return RenderShape.MODEL;
     }
 
     @Override

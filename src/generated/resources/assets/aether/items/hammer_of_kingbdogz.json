@@ -1,0 +1,14 @@
+{
+  "model": {
+    "type": "minecraft:condition",
+    "on_false": {
+      "type": "minecraft:model",
+      "model": "aether:item/hammer_of_kingbdogz"
+    },
+    "on_true": {
+      "type": "minecraft:model",
+      "model": "aether:item/hammer_of_jeb"
+    },
+    "property": "aether:named_hammer_of_jeb"
+  }
+}

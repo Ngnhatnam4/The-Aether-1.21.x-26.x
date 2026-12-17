@@ -3,25 +3,59 @@ package com.aetherteam.aether.client.renderer.block;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.block.model.BakedQuad;
+import net.minecraft.client.renderer.block.model.ItemTransforms;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.client.ChunkRenderTypeSet;
-import net.neoforged.neoforge.client.model.BakedModelWrapper;
+import net.neoforged.neoforge.client.model.IDynamicBakedModel;
 import net.neoforged.neoforge.client.model.data.ModelData;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.List;
 
-public class FastModel extends BakedModelWrapper<BakedModel> {
+public class FastModel implements IDynamicBakedModel {
+    private final BakedModel originalModel;
+
     public FastModel(BakedModel originalModel) {
-        super(originalModel);
+        this.originalModel = originalModel;
     }
 
     @Override
     public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand, ModelData extraData, @Nullable RenderType renderType) {
-        return super.getQuads(state, side, rand, extraData, null);
+        return this.originalModel.getQuads(state, side, rand, extraData, null);
+    }
+
+    @Override
+    public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand) {
+        return this.originalModel.getQuads(state, side, rand);
+    }
+
+    @Override
+    public boolean useAmbientOcclusion() {
+        return this.originalModel.useAmbientOcclusion();
+    }
+
+    @Override
+    public boolean isGui3d() {
+        return this.originalModel.isGui3d();
+    }
+
+    @Override
+    public boolean usesBlockLight() {
+        return this.originalModel.usesBlockLight();
+    }
+
+    @Override
+    public TextureAtlasSprite getParticleIcon() {
+        return this.originalModel.getParticleIcon();
+    }
+
+    @Override
+    public ItemTransforms getTransforms() {
+        return this.originalModel.getTransforms();
     }
 
     @Override

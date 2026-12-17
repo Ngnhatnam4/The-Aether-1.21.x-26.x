@@ -9,14 +9,13 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.BlockTagsProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import javax.annotation.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 public class AetherBlockTagData extends BlockTagsProvider {
-    public AetherBlockTagData(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, @Nullable ExistingFileHelper helper) {
-        super(output, registries, Aether.MODID, helper);
+    public AetherBlockTagData(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, Aether.MODID);
     }
 
     @SuppressWarnings("unchecked")

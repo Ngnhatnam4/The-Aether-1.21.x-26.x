@@ -37,7 +37,7 @@ public class ArmorStandCapeLayer extends RenderLayer<ArmorStandRenderState, Armo
     public void render(PoseStack poseStack, MultiBufferSource buffer, int packedLight, ArmorStandRenderState armorStandRenderState, float netHeadYaw, float headPitch) {
         ResourceLocation texture = armorStandRenderState.getRenderData(AetherRenderStateModifiers.CAPE_TEXTURE);
         if (!armorStandRenderState.isInvisible && texture != null) {
-            ItemStack itemstack = armorStandRenderState.chestItem;
+            ItemStack itemstack = armorStandRenderState.chestEquipment;
             if (!itemstack.is(Items.ELYTRA)) {
                 poseStack.pushPose();
                 poseStack.translate(0.0F, 0.0F, 0.0925F);

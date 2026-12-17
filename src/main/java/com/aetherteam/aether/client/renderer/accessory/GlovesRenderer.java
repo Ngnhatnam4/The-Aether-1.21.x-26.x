@@ -33,7 +33,9 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.DyedItemColor;
-import net.minecraft.world.item.equipment.EquipmentModel;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.trim.ArmorTrim;
 import net.neoforged.neoforge.client.extensions.common.IClientItemExtensions;
 
@@ -93,7 +95,7 @@ public class GlovesRenderer implements AccessoryRenderer {
 
         ArmorTrim trim = stack.get(DataComponents.TRIM);
         if (trim != null) {
-            TextureAtlasSprite textureAtlasSprite = this.armorTrimAtlas.getSprite(trim.getTexture(EquipmentModel.LayerType.HUMANOID_LEGGINGS, glovesItem.getMaterial().modelId()));
+            TextureAtlasSprite textureAtlasSprite = this.armorTrimAtlas.getSprite(this.getTrimTexture(trim, glovesItem.getMaterial().assetId()));
             VertexConsumer trimConsumer = textureAtlasSprite.wrap(multiBufferSource.getBuffer(Sheets.armorTrimsSheet(trim.pattern().value().decal())));
             finalTrimModel.renderToBuffer(matrices, trimConsumer, packedLight, OverlayTexture.NO_OVERLAY);
         }
@@ -127,6 +129,12 @@ public class GlovesRenderer implements AccessoryRenderer {
      * @param player      The {@link AbstractClientPlayer} to render for.
      * @param arm         The {@link HumanoidArm} to render on.
      */
+    private ResourceLocation getTrimTexture(ArmorTrim trim, ResourceKey<EquipmentAsset> assetId) {
+        String suffix = trim.material().value().overrideArmorAssets().getOrDefault(assetId, trim.material().value().assetName());
+        ResourceLocation pattern = trim.pattern().value().assetId();
+        return pattern.withPath(path -> "trims/entity/" + EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS.getSerializedName() + "/" + suffix + "_" + path);
+    }
+
     public <S extends HumanoidRenderState> void renderFirstPerson(ItemStack stack, PoseStack poseStack, MultiBufferSource buffer, int packedLight, AbstractClientPlayer player, HumanoidModel<?> humanoidModel, S renderState, HumanoidArm arm) {
         GlovesModel model = this.glovesFirstPerson;
         GlovesModel trimModel = this.glovesTrimFirstPerson;
@@ -167,7 +175,7 @@ public class GlovesRenderer implements AccessoryRenderer {
             gloveTrimArm.copyFrom(playerArm);
             gloveTrimArm.visible = true;
 
-            TextureAtlasSprite textureAtlasSprite = this.armorTrimAtlas.getSprite(trim.getTexture(EquipmentModel.LayerType.HUMANOID_LEGGINGS, glovesItem.getMaterial().modelId()));
+            TextureAtlasSprite textureAtlasSprite = this.armorTrimAtlas.getSprite(this.getTrimTexture(trim, glovesItem.getMaterial().assetId()));
             VertexConsumer trimConsumer = textureAtlasSprite.wrap(buffer.getBuffer(Sheets.armorTrimsSheet(trim.pattern().value().decal())));
             gloveTrimArm.render(poseStack, trimConsumer, packedLight, OverlayTexture.NO_OVERLAY);
         }

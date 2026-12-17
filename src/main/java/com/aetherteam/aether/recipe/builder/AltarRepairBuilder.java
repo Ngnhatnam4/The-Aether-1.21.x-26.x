@@ -51,7 +51,7 @@ public class AltarRepairBuilder implements RecipeBuilder {
 
     @Override
     public Item getResult() {
-        return this.ingredient.items().getFirst().value();
+        return this.ingredient.items().findFirst().orElseThrow().value();
     }
 
     @Override

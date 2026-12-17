@@ -650,7 +650,7 @@ public class Slider extends PathfinderMob implements AetherBossMob<Slider>, Enem
      */
     @Override
     public int getDeathScore() {
-        return this.deathScore;
+        return 0;
     }
 
     @Nullable

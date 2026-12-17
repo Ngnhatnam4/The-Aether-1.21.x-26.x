@@ -2,13 +2,9 @@ package com.aetherteam.aether.client;
 
 import com.aetherteam.aether.AetherTags;
 import com.aetherteam.aether.block.AetherBlocks;
-import com.aetherteam.aether.item.AetherItems;
-import com.aetherteam.aether.item.miscellaneous.MoaEggItem;
 import com.aetherteam.aether.mixin.mixins.client.accessor.BlockColorsAccessor;
 import net.minecraft.client.color.block.BlockColor;
 import net.minecraft.core.BlockPos;
-import net.minecraft.util.ARGB;
-import net.minecraft.world.item.component.DyedItemColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.DoublePlantBlock;
@@ -50,13 +46,4 @@ public class AetherColorResolvers {
         }
     }
 
-    /**
-     * @see AetherClient#eventSetup(IEventBus)
-     */
-    public static void registerItemColor(RegisterColorHandlersEvent.Item event) {
-        event.register((color, itemProvider) -> itemProvider > 0 ? -1 : DyedItemColor.getOrDefault(color, -6265536), AetherItems.LEATHER_GLOVES.get());
-        for (MoaEggItem moaEggItem : MoaEggItem.moaEggs()) {
-            event.register((color, itemProvider) -> ARGB.opaque(moaEggItem.getColor()), moaEggItem);
-        }
-    }
 }

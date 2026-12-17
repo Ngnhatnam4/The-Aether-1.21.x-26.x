@@ -5,7 +5,7 @@ import com.google.common.collect.ImmutableMap;
 import net.minecraft.FileUtil;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.*;
-import net.minecraft.server.packs.metadata.MetadataSectionSerializer;
+import net.minecraft.server.packs.metadata.MetadataSectionType;
 import net.minecraft.server.packs.metadata.pack.PackMetadataSection;
 import net.minecraft.server.packs.repository.Pack;
 import net.minecraft.server.packs.resources.IoSupplier;
@@ -65,8 +65,8 @@ public class CombinedPackResources extends AbstractPackResources {
     @SuppressWarnings("unchecked")
     @Nullable
     @Override
-    public <T> T getMetadataSection(MetadataSectionSerializer<T> deserializer) {
-        return deserializer.getMetadataSectionName().equals("pack") ? (T) this.packInfo : null;
+    public <T> T getMetadataSection(MetadataSectionType<T> type) {
+        return type.equals(PackMetadataSection.TYPE) ? (T) this.packInfo : null;
     }
 
     @Nullable

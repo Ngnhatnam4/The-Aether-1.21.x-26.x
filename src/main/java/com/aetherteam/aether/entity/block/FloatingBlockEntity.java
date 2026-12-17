@@ -330,11 +330,6 @@ public class FloatingBlockEntity extends Entity {
     }
 
     @Override
-    public boolean onlyOpCanSetNbt() {
-        return true;
-    }
-
-    @Override
     protected Component getTypeName() {
         return Component.translatable("entity.aether.floating_block_type", this.blockState.getBlock().getName());
     }

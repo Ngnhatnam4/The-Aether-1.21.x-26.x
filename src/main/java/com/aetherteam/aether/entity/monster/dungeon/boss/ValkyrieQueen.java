@@ -706,7 +706,7 @@ public class ValkyrieQueen extends AbstractValkyrie implements AetherBossMob<Val
      */
     @Override
     public int getDeathScore() {
-        return this.deathScore;
+        return 0;
     }
 
     @Override

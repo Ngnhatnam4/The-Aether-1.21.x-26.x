@@ -3,9 +3,9 @@
   "display": {
     "firstperson_lefthand": {
       "rotation": [
-        90,
-        90,
-        -25
+        90.0,
+        90.0,
+        -25.0
       ],
       "scale": [
         0.68,
@@ -20,9 +20,9 @@
     },
     "firstperson_righthand": {
       "rotation": [
-        90,
-        -90,
-        25
+        90.0,
+        -90.0,
+        25.0
       ],
       "scale": [
         0.68,

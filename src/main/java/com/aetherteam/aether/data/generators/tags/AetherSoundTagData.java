@@ -8,13 +8,12 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.tags.TagsProvider;
 import net.minecraft.sounds.SoundEvent;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import java.util.concurrent.CompletableFuture;
 
 public class AetherSoundTagData extends TagsProvider<SoundEvent> {
-    public AetherSoundTagData(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, ExistingFileHelper existingFileHelper) {
-        super(output, Registries.SOUND_EVENT, registries, Aether.MODID, existingFileHelper);
+    public AetherSoundTagData(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, Registries.SOUND_EVENT, registries, Aether.MODID);
     }
 
     @Override

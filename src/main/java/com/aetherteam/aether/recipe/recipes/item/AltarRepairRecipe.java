@@ -19,7 +19,7 @@ public class AltarRepairRecipe extends AbstractAetherCookingRecipe {
     public final Ingredient ingredient;
 
     public AltarRepairRecipe(String group, Ingredient ingredient, int repairTime) {
-        super(group, AetherBookCategory.ENCHANTING_REPAIR, ingredient, ingredient.items().get(0).value().getDefaultInstance(), 0.0F, repairTime);
+        super(group, AetherBookCategory.ENCHANTING_REPAIR, ingredient, ingredient.items().findFirst().orElseThrow().value().getDefaultInstance(), 0.0F, repairTime);
         this.ingredient = ingredient;
     }
 
@@ -29,7 +29,7 @@ public class AltarRepairRecipe extends AbstractAetherCookingRecipe {
      */
     @Override
     public ItemStack assemble(SingleRecipeInput inventory, HolderLookup.Provider provider) {
-        return this.ingredient.items().get(0).value().getDefaultInstance();
+        return this.ingredient.items().findFirst().orElseThrow().value().getDefaultInstance();
     }
 
     @Override

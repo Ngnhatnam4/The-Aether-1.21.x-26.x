@@ -251,8 +251,9 @@ public class AetherRenderers {
      * @see AetherClient#eventSetup(IEventBus)
      */
     public static void bakeModels(ModelEvent.ModifyBakingResult event) {
+        Map<ModelResourceLocation, BakedModel> bakedModels = event.getBakingResult().blockStateModels();
         List<Map.Entry<ModelResourceLocation, BakedModel>> models = new ArrayList<>();
-        for (Map.Entry<ModelResourceLocation, BakedModel> model : event.getModels().entrySet()) {
+        for (Map.Entry<ModelResourceLocation, BakedModel> model : bakedModels.entrySet()) {
             if (model.getKey().id().getNamespace().equals(Aether.MODID)) {
                 String path = model.getKey().id().getPath();
                 if (path.equals(AetherBlocks.BERRY_BUSH.getId().getPath())) {
@@ -262,6 +263,6 @@ public class AetherRenderers {
                 }
             }
         }
-        models.forEach(entry -> event.getModels().put(entry.getKey(), new FastModel(entry.getValue())));
+        models.forEach(entry -> bakedModels.put(entry.getKey(), new FastModel(entry.getValue())));
     }
 }

@@ -686,7 +686,7 @@ public class SunSpirit extends PathfinderMob implements AetherBossMob<SunSpirit>
      */
     @Override
     public int getDeathScore() {
-        return this.deathScore;
+        return 0;
     }
 
     /**

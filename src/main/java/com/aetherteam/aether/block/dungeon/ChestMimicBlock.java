@@ -155,7 +155,7 @@ public class ChestMimicBlock extends BaseEntityBlock implements SimpleWaterlogge
 
     @Override
     public RenderShape getRenderShape(BlockState state) {
-        return RenderShape.ENTITYBLOCK_ANIMATED;
+        return RenderShape.MODEL;
     }
 
     @Override

@@ -161,7 +161,7 @@ public class AetherMusicManager {
                 } else {
                     Holder<Biome> holder = minecraft.player.level().getBiome(minecraft.player.blockPosition());
                     if (isCreative(holder, minecraft.player)) {
-                        return (holder.value().getBackgroundMusic().orElse(Musics.GAME));
+                        return holder.value().getBackgroundMusic().flatMap(music -> music.getRandomValue(minecraft.player.getRandom())).orElse(Musics.GAME);
                     }
                 }
             }

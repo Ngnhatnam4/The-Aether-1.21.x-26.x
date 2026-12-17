@@ -15,13 +15,15 @@ import net.minecraft.world.phys.HitResult;
 import net.neoforged.fml.ModList;
 import noobanidus.mods.lootr.neoforge.init.ModBlocks;
 import org.jetbrains.annotations.Nullable;
-import snownee.jade.addon.vanilla.VanillaPlugin;
 import snownee.jade.api.*;
 
 @WailaPlugin
 public class AetherJadePlugin implements IWailaPlugin {
+    private static IWailaClientRegistration clientRegistration;
+
     @Override
     public void registerClient(IWailaClientRegistration registration) {
+        clientRegistration = registration;
         registration.addRayTraceCallback(this::registerAetherOverrides);
     }
 
@@ -32,7 +34,7 @@ public class AetherJadePlugin implements IWailaPlugin {
             if (player.isCreative() || player.isSpectator()) {
                 return accessor;
             }
-            IWailaClientRegistration client = VanillaPlugin.CLIENT_REGISTRATION;
+            IWailaClientRegistration client = clientRegistration;
             if (target.getBlock() instanceof TrappedBlock trapped) { // Trapped dungeon blocks show up as their normal dungeon blocks
                 return client.blockAccessor().from(target).blockState(trapped.getFacadeBlock()).build();
             } else if (target.getBlock() instanceof DoorwayBlock door) { // Both doorways show up as locked dungeon blocks, since you won't see them if a dungeon is completed anyway

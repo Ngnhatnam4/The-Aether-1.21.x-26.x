@@ -11,6 +11,7 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.minecraft.world.item.equipment.trim.TrimMaterial;
 
 import java.util.Map;
@@ -25,17 +26,17 @@ public class AetherTrimMaterials {
     }
 
     public static void bootstrap(BootstrapContext<TrimMaterial> context) {
-        register(context, ZANITE, AetherItems.ZANITE_GEMSTONE.get(), Style.EMPTY.withColor(8009440), 1.0F);
-        register(context, GRAVITITE, AetherBlocks.ENCHANTED_GRAVITITE.get().asItem(), Style.EMPTY.withColor(13391043), 1.0F);
-        register(context, GOLDEN_AMBER, AetherItems.GOLDEN_AMBER.get().asItem(), Style.EMPTY.withColor(16299311), 0.6F);
+        register(context, ZANITE, AetherItems.ZANITE_GEMSTONE.get(), Style.EMPTY.withColor(8009440));
+        register(context, GRAVITITE, AetherBlocks.ENCHANTED_GRAVITITE.get().asItem(), Style.EMPTY.withColor(13391043));
+        register(context, GOLDEN_AMBER, AetherItems.GOLDEN_AMBER.get().asItem(), Style.EMPTY.withColor(16299311));
     }
 
-    private static void register(BootstrapContext<TrimMaterial> context, ResourceKey<TrimMaterial> materialKey, Item ingredient, Style style, float itemModelIndex) {
-        register(context, materialKey, ingredient, style, itemModelIndex, Map.of());
+    private static void register(BootstrapContext<TrimMaterial> context, ResourceKey<TrimMaterial> materialKey, Item ingredient, Style style) {
+        register(context, materialKey, ingredient, style, Map.of());
     }
 
-    private static void register(BootstrapContext<TrimMaterial> context, ResourceKey<TrimMaterial> materialKey, Item ingredient, Style style, float itemModelIndex, Map<ResourceLocation, String> overrideArmorMaterials) {
-        TrimMaterial trimMaterial = TrimMaterial.create(materialKey.location().getPath(), ingredient, itemModelIndex, Component.translatable(Util.makeDescriptionId("trim_material", materialKey.location())).withStyle(style), overrideArmorMaterials);
+    private static void register(BootstrapContext<TrimMaterial> context, ResourceKey<TrimMaterial> materialKey, Item ingredient, Style style, Map<ResourceKey<EquipmentAsset>, String> overrideArmorAssets) {
+        TrimMaterial trimMaterial = TrimMaterial.create(materialKey.location().getPath(), ingredient, Component.translatable(Util.makeDescriptionId("trim_material", materialKey.location())).withStyle(style), overrideArmorAssets);
         context.register(materialKey, trimMaterial);
     }
 }

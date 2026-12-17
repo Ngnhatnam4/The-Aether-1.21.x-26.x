@@ -10,14 +10,13 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.EntityTypeTags;
 import net.minecraft.world.entity.EntityType;
 import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
 
 import javax.annotation.Nullable;
 import java.util.concurrent.CompletableFuture;
 
 public class AetherEntityTagData extends EntityTypeTagsProvider {
-    public AetherEntityTagData(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, @Nullable ExistingFileHelper helper) {
-        super(output, registries, Aether.MODID, helper);
+    public AetherEntityTagData(PackOutput output, CompletableFuture<HolderLookup.Provider> registries) {
+        super(output, registries, Aether.MODID);
     }
 
     @Override

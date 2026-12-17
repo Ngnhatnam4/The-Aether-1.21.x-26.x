@@ -20,6 +20,7 @@ import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.RecipeCategory;
 import net.minecraft.data.recipes.RecipeOutput;
 import net.minecraft.data.recipes.ShapedRecipeBuilder;
+import net.minecraft.data.recipes.ShapelessRecipeBuilder;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -45,6 +46,27 @@ public abstract class AetherRecipeProvider extends NitrogenRecipeProvider {
     public AetherRecipeProvider(RecipeOutput output, HolderLookup.Provider provider, String id) {
         super(provider, output, id);
         this.getter = provider.lookupOrThrow(Registries.ITEM);
+    }
+
+    @Override
+    protected String name(String name) {
+        return Aether.MODID + ":" + name;
+    }
+
+    @Override
+    protected void oreBlockStorageRecipesRecipesWithCustomUnpacking(HolderGetter<Item> getter, RecipeOutput output, RecipeCategory unpackedCategory, ItemLike unpacked, RecipeCategory packedCategory, ItemLike packed, String unpackingName, String group) {
+        ShapelessRecipeBuilder.shapeless(getter, unpackedCategory, unpacked, 9)
+                .requires(packed)
+                .group(group)
+                .unlockedBy(getHasName(packed), has(packed))
+                .save(output, this.name(unpackingName));
+        ShapedRecipeBuilder.shaped(getter, packedCategory, packed)
+                .define('#', unpacked)
+                .pattern("###")
+                .pattern("###")
+                .pattern("###")
+                .unlockedBy(getHasName(unpacked), has(unpacked))
+                .save(output);
     }
 
     protected ShapedRecipeBuilder fence(Supplier<? extends Block> fence, Supplier<? extends Block> material) {

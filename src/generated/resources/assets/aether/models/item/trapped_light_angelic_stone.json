@@ -3,9 +3,9 @@
   "display": {
     "firstperson_lefthand": {
       "rotation": [
-        -90,
-        -180,
-        -45
+        -90.0,
+        -180.0,
+        -45.0
       ],
       "scale": [
         0.4,
@@ -15,9 +15,9 @@
     },
     "firstperson_righthand": {
       "rotation": [
-        -90,
-        -180,
-        -45
+        -90.0,
+        -180.0,
+        -45.0
       ],
       "scale": [
         0.4,
@@ -34,9 +34,9 @@
     },
     "ground": {
       "rotation": [
-        90,
-        0,
-        0
+        90.0,
+        0.0,
+        0.0
       ],
       "scale": [
         0.25,
@@ -44,16 +44,16 @@
         0.25
       ],
       "translation": [
-        0,
-        3,
-        0
+        0.0,
+        3.0,
+        0.0
       ]
     },
     "gui": {
       "rotation": [
-        30,
-        135,
-        0
+        30.0,
+        135.0,
+        0.0
       ],
       "scale": [
         0.625,
@@ -63,9 +63,9 @@
     },
     "thirdperson_lefthand": {
       "rotation": [
-        75,
-        45,
-        0
+        75.0,
+        45.0,
+        0.0
       ],
       "scale": [
         0.375,
@@ -73,16 +73,16 @@
         0.375
       ],
       "translation": [
-        0,
+        0.0,
         2.5,
-        0
+        0.0
       ]
     },
     "thirdperson_righthand": {
       "rotation": [
-        75,
-        45,
-        0
+        75.0,
+        45.0,
+        0.0
       ],
       "scale": [
         0.375,
@@ -90,9 +90,9 @@
         0.375
       ],
       "translation": [
-        0,
+        0.0,
         2.5,
-        0
+        0.0
       ]
     }
   },
@@ -125,14 +125,14 @@
         }
       },
       "from": [
-        0,
-        0,
-        0
+        0.0,
+        0.0,
+        0.0
       ],
       "to": [
-        16,
-        16,
-        16
+        16.0,
+        16.0,
+        16.0
       ]
     },
     {
@@ -146,28 +146,29 @@
         }
       },
       "from": [
-        0,
-        0,
+        0.0,
+        0.0,
         -0.1
       ],
       "rotation": {
         "angle": 0.0,
         "axis": "y",
         "origin": [
-          8,
-          8,
+          8.0,
+          8.0,
           6.9
         ]
       },
       "to": [
-        16,
-        16,
+        16.0,
+        16.0,
         -0.1
       ]
     }
   ],
   "textures": {
     "face": "aether:block/dungeon/light_angelic_stone",
-    "overlay": "aether:block/dungeon/exclamation"
+    "overlay": "aether:block/dungeon/exclamation",
+    "particle": "#face"
   }
 }

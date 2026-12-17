@@ -27,19 +27,19 @@ public interface AbstractFurnaceBlockEntityAccessor {
         throw new AssertionError();
     }
 
-    @Accessor("litTime")
+    @Accessor("litTimeRemaining")
     int aether$getLitTime();
 
-    @Accessor("litTime")
+    @Accessor("litTimeRemaining")
     void aether$setLitTime(int litTime);
 
-    @Accessor("litDuration")
+    @Accessor("litTotalTime")
     void aether$setLitDuration(int litDuration);
 
-    @Accessor("cookingProgress")
+    @Accessor("cookingTimer")
     int aether$getCookingProgress();
 
-    @Accessor("cookingProgress")
+    @Accessor("cookingTimer")
     void aether$setCookingProgress(int cookingProgress);
 
     @Accessor("cookingTotalTime")

@@ -389,7 +389,7 @@ public class Aerwhale extends FlyingMob {
                 this.mob.restrictTo(entity.blockPosition(), 5);
                 float f = this.mob.distanceTo(entity);
                 if (f > 10.0F) {
-                    this.mob.dropLeash(true, true);
+                    this.mob.dropLeash();
                     this.mob.goalSelector.disableControlFlag(Goal.Flag.MOVE);
                 } else if (f > 6.0F) {
                     double d0 = (entity.getX() - this.mob.getX()) / (double) f;

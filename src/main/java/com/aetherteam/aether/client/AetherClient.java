@@ -23,7 +23,6 @@ import com.aetherteam.aether.recipe.book.AetherRecipeBookCategories;
 import com.aetherteam.nitrogen.event.listeners.TooltipListeners;
 import com.google.common.reflect.Reflection;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.renderer.item.ItemProperties;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
@@ -57,24 +56,13 @@ public class AetherClient {
         event.enqueueWork(() -> {
             AetherAtlases.registerTreasureChestAtlases();
             AetherAtlases.registerWoodTypeAtlases();
-            registerItemModelProperties();
+            registerCapeSecrets();
             registerTooltipOverrides();
         });
         registerLoreOverrides();
     }
 
-    public static void registerItemModelProperties() {
-        ItemProperties.register(AetherItems.PHOENIX_BOW.get(), ResourceLocation.withDefaultNamespace("pulling"),
-                (stack, world, living, i) -> living != null && living.isUsingItem() && living.getUseItem() == stack ? 1.0F : 0.0F);
-        ItemProperties.register(AetherItems.PHOENIX_BOW.get(), ResourceLocation.withDefaultNamespace("pull"),
-                (stack, world, living, i) -> living != null ? living.getUseItem() != stack ? 0.0F : (float) (stack.getUseDuration(living) - living.getUseItemRemainingTicks()) / 20.0F : 0.0F);
-
-        ItemProperties.register(AetherItems.CANDY_CANE_SWORD.get(), ResourceLocation.fromNamespaceAndPath(Aether.MODID, "named"), // Easter Egg texture.
-                (stack, world, living, i) -> stack.getHoverName().getString().equalsIgnoreCase("green candy cane sword") ? 1.0F : 0.0F);
-
-        ItemProperties.register(AetherItems.HAMMER_OF_KINGBDOGZ.get(), ResourceLocation.fromNamespaceAndPath(Aether.MODID, "named"), // Easter Egg texture.
-                (stack, world, living, i) -> stack.getHoverName().getString().equalsIgnoreCase("hammer of jeb") ? 1.0F : 0.0F);
-
+    public static void registerCapeSecrets() {
         CAPE_SECRETS.put((stack) -> stack.getHoverName().getString().equalsIgnoreCase("swuff_'s cape"), ResourceLocation.fromNamespaceAndPath(Aether.MODID, "textures/models/accessory/capes/swuff_accessory.png"));
     }
 
@@ -125,7 +113,7 @@ public class AetherClient {
 
         neoBus.addListener(AetherMenuTypes::registerMenuScreens);
         neoBus.addListener(AetherColorResolvers::registerBlockColor);
-        neoBus.addListener(AetherColorResolvers::registerItemColor);
+        neoBus.addListener(AetherItemModelProperties::register);
         neoBus.addListener(AetherKeys::registerKeyMappings);
         neoBus.addListener(AetherRecipeBookCategories::registerRecipeCategories);
         neoBus.addListener(AetherParticleTypes::registerParticleFactories);
@@ -142,7 +130,7 @@ public class AetherClient {
      * Registers a unique shader for spectating the Sun Spirit, which tints the screen red.
      */
     public static void registerSpectatorShaders(RegisterEntitySpectatorShadersEvent event) {
-        event.register(AetherEntityTypes.SUN_SPIRIT.get(), ResourceLocation.fromNamespaceAndPath(Aether.MODID, "shaders/post/sun_spirit.json"));
+        event.register(AetherEntityTypes.SUN_SPIRIT.get(), ResourceLocation.fromNamespaceAndPath(Aether.MODID, "sun_spirit"));
     }
 
     public static void registerTeleportTransitionScreens(RegisterDimensionTransitionScreenEvent event) {

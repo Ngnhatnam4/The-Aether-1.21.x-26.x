@@ -129,7 +129,8 @@ public class Aether {
     public static final TriviaGenerator TRIVIA_READER = new TriviaGenerator();
 
     public Aether(ModContainer mod, IEventBus bus, Dist dist) {
-        bus.addListener(AetherData::dataSetup);
+        bus.addListener(AetherData::clientDataSetup);
+        bus.addListener(AetherData::serverDataSetup);
         bus.addListener(this::commonSetup);
         bus.addListener(this::registerCapabilities);
         bus.addListener(this::registerPackets);

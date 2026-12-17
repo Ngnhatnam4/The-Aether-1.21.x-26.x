@@ -284,28 +284,26 @@ public class AetherItems {
 
     public static final DeferredItem<Item> AETHER_PORTAL_FRAME = ITEMS.registerItem("aether_portal_frame", AetherPortalItem::new, new Item.Properties().stacksTo(1));
 
-    public static final DeferredItem<SpawnEggItem> AECHOR_PLANT_SPAWN_EGG = ITEMS.registerItem("aechor_plant_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.AECHOR_PLANT.get(), 0x076178, 0x4BC69E, properties));
-    public static final DeferredItem<SpawnEggItem> AERBUNNY_SPAWN_EGG = ITEMS.registerItem("aerbunny_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.AERBUNNY.get(), 0xE2FCFF, 0xFFDFF9, properties));
-    public static final DeferredItem<SpawnEggItem> AERWHALE_SPAWN_EGG = ITEMS.registerItem("aerwhale_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.AERWHALE.get(), 0xC0E7FD, 0x879EAA, properties));
-    public static final DeferredItem<SpawnEggItem> COCKATRICE_SPAWN_EGG = ITEMS.registerItem("cockatrice_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.COCKATRICE.get(), 0x6CB15C, 0x6C579D, properties));
-    public static final DeferredItem<SpawnEggItem> FIRE_MINION_SPAWN_EGG = ITEMS.registerItem("fire_minion_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.FIRE_MINION.get(), 0xFF6D01, 0xFEF500, properties));
-    public static final DeferredItem<SpawnEggItem> FLYING_COW_SPAWN_EGG = ITEMS.registerItem("flying_cow_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.FLYING_COW.get(), 0xD8D8D8, 0xFFD939, properties));
-    public static final DeferredItem<SpawnEggItem> MIMIC_SPAWN_EGG = ITEMS.registerItem("mimic_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.MIMIC.get(), 0xB18132, 0x605A4E, properties));
-    public static final DeferredItem<SpawnEggItem> MOA_SPAWN_EGG = ITEMS.registerItem("moa_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.MOA.get(), 0x87BFEF, 0x7A7A7A, properties));
-    public static final DeferredItem<SpawnEggItem> PHYG_SPAWN_EGG = ITEMS.registerItem("phyg_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.PHYG.get(), 0xFFC1D0, 0xFFD939, properties));
-    public static final DeferredItem<SpawnEggItem> SENTRY_SPAWN_EGG = ITEMS.registerItem("sentry_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.SENTRY.get(), 0x808080, 0x3A8AEC, properties));
-    public static final DeferredItem<SpawnEggItem> SHEEPUFF_SPAWN_EGG = ITEMS.registerItem("sheepuff_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.SHEEPUFF.get(), 0xE2FCFF, 0xCB9090, properties));
-    public static final DeferredItem<SpawnEggItem> BLUE_SWET_SPAWN_EGG = ITEMS.registerItem("blue_swet_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.BLUE_SWET.get(), 0x4FB1DA, 0xCDDA4F, properties));
-    public static final DeferredItem<SpawnEggItem> GOLDEN_SWET_SPAWN_EGG = ITEMS.registerItem("golden_swet_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.GOLDEN_SWET.get(), 0xCDDA4F, 0x4FB1DA, properties));
-    public static final DeferredItem<SpawnEggItem> WHIRLWIND_SPAWN_EGG = ITEMS.registerItem("whirlwind_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.WHIRLWIND.get(), 0x9FC3F7, 0xFFFFFF, properties));
-    public static final DeferredItem<SpawnEggItem> EVIL_WHIRLWIND_SPAWN_EGG = ITEMS.registerItem("evil_whirlwind_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.EVIL_WHIRLWIND.get(), 0x9FC3F7, 0x111111, properties));
-    public static final DeferredItem<SpawnEggItem> VALKYRIE_SPAWN_EGG = ITEMS.registerItem("valkyrie_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.VALKYRIE.get(), 0xF9F5E3, 0xF2D200, properties));
-    public static final DeferredItem<SpawnEggItem> VALKYRIE_QUEEN_SPAWN_EGG = ITEMS.registerItem("valkyrie_queen_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.VALKYRIE_QUEEN.get(), 0xF2D200, 0xF9F5E3, properties));
-    public static final DeferredItem<SpawnEggItem> SLIDER_SPAWN_EGG = ITEMS.registerItem("slider_spawn_egg", (properties) -> new SliderSpawnEggItem(AetherEntityTypes.SLIDER.get(), 0xA7A7A7, 0x5C9FF2, properties));
-    public static final DeferredItem<SpawnEggItem> SUN_SPIRIT_SPAWN_EGG = ITEMS.registerItem("sun_spirit_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.SUN_SPIRIT.get(), 0xFEF500, 0xFF6D01, properties));
-    public static final DeferredItem<SpawnEggItem> ZEPHYR_SPAWN_EGG = ITEMS.registerItem("zephyr_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.ZEPHYR.get(), 0xDFDFDF, 0x99CFE8, properties));
-
-    public static ItemStack SWET_BANNER = null;
+    public static final DeferredItem<SpawnEggItem> AECHOR_PLANT_SPAWN_EGG = ITEMS.registerItem("aechor_plant_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.AECHOR_PLANT.get(), properties));
+    public static final DeferredItem<SpawnEggItem> AERBUNNY_SPAWN_EGG = ITEMS.registerItem("aerbunny_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.AERBUNNY.get(), properties));
+    public static final DeferredItem<SpawnEggItem> AERWHALE_SPAWN_EGG = ITEMS.registerItem("aerwhale_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.AERWHALE.get(), properties));
+    public static final DeferredItem<SpawnEggItem> COCKATRICE_SPAWN_EGG = ITEMS.registerItem("cockatrice_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.COCKATRICE.get(), properties));
+    public static final DeferredItem<SpawnEggItem> FIRE_MINION_SPAWN_EGG = ITEMS.registerItem("fire_minion_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.FIRE_MINION.get(), properties));
+    public static final DeferredItem<SpawnEggItem> FLYING_COW_SPAWN_EGG = ITEMS.registerItem("flying_cow_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.FLYING_COW.get(), properties));
+    public static final DeferredItem<SpawnEggItem> MIMIC_SPAWN_EGG = ITEMS.registerItem("mimic_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.MIMIC.get(), properties));
+    public static final DeferredItem<SpawnEggItem> MOA_SPAWN_EGG = ITEMS.registerItem("moa_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.MOA.get(), properties));
+    public static final DeferredItem<SpawnEggItem> PHYG_SPAWN_EGG = ITEMS.registerItem("phyg_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.PHYG.get(), properties));
+    public static final DeferredItem<SpawnEggItem> SENTRY_SPAWN_EGG = ITEMS.registerItem("sentry_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.SENTRY.get(), properties));
+    public static final DeferredItem<SpawnEggItem> SHEEPUFF_SPAWN_EGG = ITEMS.registerItem("sheepuff_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.SHEEPUFF.get(), properties));
+    public static final DeferredItem<SpawnEggItem> BLUE_SWET_SPAWN_EGG = ITEMS.registerItem("blue_swet_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.BLUE_SWET.get(), properties));
+    public static final DeferredItem<SpawnEggItem> GOLDEN_SWET_SPAWN_EGG = ITEMS.registerItem("golden_swet_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.GOLDEN_SWET.get(), properties));
+    public static final DeferredItem<SpawnEggItem> WHIRLWIND_SPAWN_EGG = ITEMS.registerItem("whirlwind_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.WHIRLWIND.get(), properties));
+    public static final DeferredItem<SpawnEggItem> EVIL_WHIRLWIND_SPAWN_EGG = ITEMS.registerItem("evil_whirlwind_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.EVIL_WHIRLWIND.get(), properties));
+    public static final DeferredItem<SpawnEggItem> VALKYRIE_SPAWN_EGG = ITEMS.registerItem("valkyrie_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.VALKYRIE.get(), properties));
+    public static final DeferredItem<SpawnEggItem> VALKYRIE_QUEEN_SPAWN_EGG = ITEMS.registerItem("valkyrie_queen_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.VALKYRIE_QUEEN.get(), properties));
+    public static final DeferredItem<SpawnEggItem> SLIDER_SPAWN_EGG = ITEMS.registerItem("slider_spawn_egg", (properties) -> new SliderSpawnEggItem(AetherEntityTypes.SLIDER.get(), properties));
+    public static final DeferredItem<SpawnEggItem> SUN_SPIRIT_SPAWN_EGG = ITEMS.registerItem("sun_spirit_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.SUN_SPIRIT.get(), properties));
+    public static final DeferredItem<SpawnEggItem> ZEPHYR_SPAWN_EGG = ITEMS.registerItem("zephyr_spawn_egg", (properties) -> new SpawnEggItem(AetherEntityTypes.ZEPHYR.get(), properties));
 
     public static ItemStack SWET_BANNER = null;
 

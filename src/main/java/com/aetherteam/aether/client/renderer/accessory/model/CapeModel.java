@@ -28,7 +28,7 @@ public class CapeModel extends HumanoidModel<HumanoidRenderState> {
     @Override
     public void setupAnim(HumanoidRenderState renderState) {
         super.setupAnim(renderState);
-        if (renderState.chestItem.isEmpty()) {
+        if (renderState.chestEquipment.isEmpty()) {
             if (renderState.isCrouching) {
                 this.cloak.z = 1.4F;
                 this.cloak.y = 1.85F;

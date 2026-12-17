@@ -21,8 +21,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.Objects;
 
 public class SliderSpawnEggItem extends SpawnEggItem {
-    public SliderSpawnEggItem(EntityType<? extends Mob> type, int backgroundColor, int highlightColor, Properties props) {
-        super(type, backgroundColor, highlightColor, props);
+    public SliderSpawnEggItem(EntityType<? extends Mob> type, Properties props) {
+        super(type, props);
     }
 
     /**
@@ -45,7 +45,7 @@ public class SliderSpawnEggItem extends SpawnEggItem {
             if (blockState.is(Blocks.SPAWNER)) {
                 BlockEntity blockEntity = level.getBlockEntity(blockPos);
                 if (blockEntity instanceof SpawnerBlockEntity spawnerBlockEntity) {
-                    EntityType<?> entityType = this.getType(itemStack);
+                    EntityType<?> entityType = this.getType(level.registryAccess(), itemStack);
                     spawnerBlockEntity.setEntityId(entityType, level.getRandom());
                     blockEntity.setChanged();
                     level.sendBlockUpdated(blockPos, blockState, blockState, 3);
@@ -64,7 +64,7 @@ public class SliderSpawnEggItem extends SpawnEggItem {
             Vec3 clickLoc = context.getClickLocation();
             BlockPos roundedPos = new BlockPos((int) Math.round(clickLoc.x()), relativePos.getY(), (int) Math.round(clickLoc.z()));
 
-            EntityType<?> entityType = this.getType(itemStack);
+            EntityType<?> entityType = this.getType(level.registryAccess(), itemStack);
             if (entityType.spawn((ServerLevel) level, itemStack, context.getPlayer(), roundedPos, EntitySpawnReason.SPAWN_ITEM_USE, false, !Objects.equals(blockPos, relativePos) && direction == Direction.UP) != null) {
                 itemStack.shrink(1);
                 level.gameEvent(context.getPlayer(), GameEvent.ENTITY_PLACE, blockPos);

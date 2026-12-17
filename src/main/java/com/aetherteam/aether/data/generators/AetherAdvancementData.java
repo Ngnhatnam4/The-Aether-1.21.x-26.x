@@ -19,7 +19,6 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.component.DataComponentPredicate;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.PackOutput;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -31,25 +30,19 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.loot.predicates.LocationCheck;
 import net.minecraft.world.level.storage.loot.predicates.MatchTool;
-import net.neoforged.neoforge.common.data.AdvancementProvider;
-import net.neoforged.neoforge.common.data.ExistingFileHelper;
+import net.minecraft.data.advancements.AdvancementSubProvider;
 
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
-import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 import java.util.stream.Stream;
 
-public class AetherAdvancementData extends AdvancementProvider {
-    public AetherAdvancementData(PackOutput output, CompletableFuture<HolderLookup.Provider> registries, ExistingFileHelper helper) {
-        super(output, registries, helper, List.of(new AetherAdvancements()));
-    }
-
-    public static class AetherAdvancements implements AdvancementGenerator {
+public class AetherAdvancementData {
+    public static class AetherAdvancements implements AdvancementSubProvider {
         @SuppressWarnings("unused")
         @Override
-        public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer, ExistingFileHelper existingFileHelper) {
+        public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer) {
             HolderGetter<Item> itemGetter = provider.lookupOrThrow(Registries.ITEM);
             HolderGetter<Block> blockGetter = provider.lookupOrThrow(Registries.BLOCK);
             HolderGetter<EntityType<?>> entityGetter = provider.lookupOrThrow(Registries.ENTITY_TYPE);
@@ -61,7 +54,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             ResourceLocation.fromNamespaceAndPath(Aether.MODID, "textures/block/dungeon/carved_stone.png"),
                             AdvancementType.TASK, false, false, false)
                     .addCriterion("the_aether", ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(AetherDimensions.AETHER_LEVEL))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "the_aether"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "the_aether"));
 
             AdvancementHolder enterAether = Advancement.Builder.advancement()
                     .parent(theAether)
@@ -72,7 +65,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("enter_aether", ChangeDimensionTrigger.TriggerInstance.changedDimensionTo(AetherDimensions.AETHER_LEVEL))
                     .rewards(new AdvancementRewards(0, List.of(AetherLoot.ENTER_AETHER), List.of(), Optional.empty()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "enter_aether"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "enter_aether"));
 
             AdvancementHolder readLore = Advancement.Builder.advancement()
                     .parent(enterAether)
@@ -82,7 +75,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("lore_book_entry", LoreTrigger.Instance.forAny())
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "read_lore"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "read_lore"));
 
             AdvancementHolder loreception = Advancement.Builder.advancement()
                     .parent(readLore)
@@ -92,7 +85,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.GOAL, true, true, true)
                     .addCriterion("lore_book_entry", LoreTrigger.Instance.forItem(itemGetter, AetherItems.BOOK_OF_LORE.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "loreception"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "loreception"));
 
             AdvancementHolder zanite = Advancement.Builder.advancement()
                     .parent(enterAether)
@@ -102,7 +95,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("zanite", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.ZANITE_GEMSTONE.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "zanite"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "zanite"));
 
             AdvancementHolder craftAltar = Advancement.Builder.advancement()
                     .parent(zanite)
@@ -112,7 +105,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("craft_altar", InventoryChangeTrigger.TriggerInstance.hasItems(AetherBlocks.ALTAR.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "craft_altar"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "craft_altar"));
 
             AdvancementHolder icestone = Advancement.Builder.advancement()
                     .parent(craftAltar)
@@ -122,7 +115,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("icestone", InventoryChangeTrigger.TriggerInstance.hasItems(AetherBlocks.ICESTONE.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "icestone"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "icestone"));
 
             AdvancementHolder iceAccessory = Advancement.Builder.advancement()
                     .parent(icestone)
@@ -134,7 +127,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                     .requirements(AdvancementRequirements.Strategy.OR)
                     .addCriterion("ice_pendant", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.ICE_PENDANT.get()))
                     .addCriterion("ice_ring", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.ICE_RING.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "ice_accessory"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "ice_accessory"));
 
             AdvancementHolder blueAercloud = Advancement.Builder.advancement()
                     .parent(enterAether)
@@ -144,7 +137,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("blue_aercloud", EnterBlockTrigger.TriggerInstance.entersBlock(AetherBlocks.BLUE_AERCLOUD.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "blue_aercloud"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "blue_aercloud"));
 
             AdvancementHolder obtainEgg = Advancement.Builder.advancement()
                     .parent(blueAercloud)
@@ -155,7 +148,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             AdvancementType.TASK, true, true, false)
                     .requirements(AdvancementRequirements.Strategy.OR)
                     .addCriterion("moa_egg", InventoryChangeTrigger.TriggerInstance.hasItems(ItemPredicate.Builder.item().of(itemGetter, AetherTags.Items.MOA_EGGS).build()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "obtain_egg"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "obtain_egg"));
 
             AdvancementHolder obtainPetal = Advancement.Builder.advancement()
                     .parent(obtainEgg)
@@ -165,7 +158,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("aechor_petal", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.AECHOR_PETAL.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "obtain_petal"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "obtain_petal"));
 
             AdvancementHolder preventAechorPlantSpawning = Advancement.Builder.advancement()
                 .parent(obtainPetal)
@@ -177,7 +170,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                 .requirements(AdvancementRequirements.Strategy.OR)
                 .addCriterion("place_flower", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(blockGetter, AetherTags.Blocks.ENCHANTED_GRASS)), ItemPredicate.Builder.item().of(itemGetter, AetherTags.Items.AECHOR_PLANT_SPAWNABLE_DETERRENT)))
                 .addCriterion("enchant_grass", itemUsedOnBlockCheckAbove(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(blockGetter, AetherTags.Blocks.ENCHANTED_GRASS)), LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(blockGetter, AetherTags.Blocks.AECHOR_PLANT_SPAWNABLE_DETERRENT)), ItemPredicate.Builder.item().of(itemGetter, AetherItems.AMBROSIUM_SHARD)))
-                .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "prevent_aechor_petal_spawning"), existingFileHelper);
+                .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "prevent_aechor_petal_spawning"));
 
             AdvancementHolder preventSwetSpawning = Advancement.Builder.advancement()
                 .parent(preventAechorPlantSpawning)
@@ -187,7 +180,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                     null,
                     AdvancementType.TASK, true, true, false)
                 .addCriterion("place_banner", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(LocationPredicate.Builder.location(), ItemPredicate.Builder.item().of(itemGetter, Items.BLACK_BANNER).hasComponents(DataComponentPredicate.allOf(AetherItems.createSwetBannerItemStack(provider.lookupOrThrow(Registries.BANNER_PATTERN)).getComponents()))))
-                .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "prevent_swet_spawning"), existingFileHelper);
+                .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "prevent_swet_spawning"));
 
             AdvancementHolder incubateMoa = Advancement.Builder.advancement()
                     .parent(obtainEgg)
@@ -197,7 +190,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("incubate_moa", IncubationTrigger.Instance.forItem(ItemPredicate.Builder.item().of(itemGetter, AetherTags.Items.MOA_EGGS).build()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "incubate_moa"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "incubate_moa"));
 
             CompoundTag moaTag = new CompoundTag();
             moaTag.putString("MoaType", AetherMoaTypes.BLACK.location().toString());
@@ -210,7 +203,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.GOAL, true, true, false)
                     .addCriterion("black_moa", StartRidingTrigger.TriggerInstance.playerStartsRiding(EntityPredicate.Builder.entity().vehicle(EntityPredicate.Builder.entity().of(entityGetter, AetherEntityTypes.MOA.get()).nbt(new NbtPredicate(moaTag)))))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "black_moa"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "black_moa"));
 
             AdvancementHolder mountPhyg = Advancement.Builder.advancement()
                     .parent(blueAercloud)
@@ -220,7 +213,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("mount_phyg", StartRidingTrigger.TriggerInstance.playerStartsRiding(EntityPredicate.Builder.entity().vehicle(EntityPredicate.Builder.entity().of(entityGetter, AetherEntityTypes.PHYG.get()))))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "mount_phyg"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "mount_phyg"));
 
             AdvancementHolder enchantedGravitite = Advancement.Builder.advancement()
                     .parent(craftAltar)
@@ -230,7 +223,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("enchanted_gravitite", InventoryChangeTrigger.TriggerInstance.hasItems(AetherBlocks.ENCHANTED_GRAVITITE.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "enchanted_gravitite"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "enchanted_gravitite"));
 
             AdvancementHolder gravititeArmor = Advancement.Builder.advancement()
                     .parent(enchantedGravitite)
@@ -244,7 +237,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                     .addCriterion("gravitite_leggings", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.GRAVITITE_LEGGINGS.get()))
                     .addCriterion("gravitite_boots", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.GRAVITITE_BOOTS.get()))
                     .addCriterion("gravitite_gloves", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.GRAVITITE_GLOVES.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "gravitite_armor"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "gravitite_armor"));
 
             AdvancementHolder bronzeDungeon = Advancement.Builder.advancement()
                     .parent(enchantedGravitite)
@@ -254,7 +247,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.GOAL, true, true, false)
                     .addCriterion("kill_slider", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(entityGetter, AetherEntityTypes.SLIDER.get())))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "bronze_dungeon"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "bronze_dungeon"));
 
             AdvancementHolder hammerLoot = Advancement.Builder.advancement()
                     .parent(bronzeDungeon)
@@ -264,7 +257,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.GOAL, true, true, false)
                     .addCriterion("hammer_loot", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.HAMMER_OF_KINGBDOGZ.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "hammer_loot"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "hammer_loot"));
 
             AdvancementHolder zephyrHammer = Advancement.Builder.advancement()
                     .parent(hammerLoot)
@@ -274,7 +267,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.CHALLENGE, true, true, true)
                     .addCriterion("zephyr_hammer", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(entityGetter, AetherEntityTypes.ZEPHYR.get()), DamageSourcePredicate.Builder.damageType().tag(TagPredicate.is(DamageTypeTags.IS_PROJECTILE)).direct(EntityPredicate.Builder.entity().of(entityGetter, AetherEntityTypes.HAMMER_PROJECTILE.get()))))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "zephyr_hammer"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "zephyr_hammer"));
 
             AdvancementHolder lanceLoot = Advancement.Builder.advancement()
                     .parent(bronzeDungeon)
@@ -284,7 +277,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("lance_loot", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.VALKYRIE_LANCE.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "lance_loot"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "lance_loot"));
 
             AdvancementHolder silverDungeon = Advancement.Builder.advancement()
                     .parent(lanceLoot)
@@ -294,7 +287,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.GOAL, true, true, false)
                     .addCriterion("kill_valkyrie_queen", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(entityGetter, AetherEntityTypes.VALKYRIE_QUEEN.get())))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "silver_dungeon"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "silver_dungeon"));
 
             AdvancementHolder valkyrieLoot = Advancement.Builder.advancement()
                     .parent(silverDungeon)
@@ -313,7 +306,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                     .addCriterion("valkyrie_leggings", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.VALKYRIE_LEGGINGS.get()))
                     .addCriterion("valkyrie_boots", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.VALKYRIE_BOOTS.get()))
                     .addCriterion("valkyrie_gloves", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.VALKYRIE_GLOVES.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "valkyrie_loot"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "valkyrie_loot"));
 
             AdvancementHolder valkyrieHoe = Advancement.Builder.advancement()
                     .parent(valkyrieLoot)
@@ -323,7 +316,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.CHALLENGE, true, true, true)
                     .addCriterion("valkyrie_hoe", ItemUsedOnLocationTrigger.TriggerInstance.itemUsedOnBlock(LocationPredicate.Builder.location().setBlock(BlockPredicate.Builder.block().of(blockGetter, Stream.concat(AbilityHooks.ToolHooks.TILLABLES.keySet().stream(), HoeItemAccessor.aether$getTillables().keySet().stream().sorted(Comparator.comparing(Block::getDescriptionId))).toList())), ItemPredicate.Builder.item().of(itemGetter, AetherItems.VALKYRIE_HOE.get())))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "valkyrie_hoe"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "valkyrie_hoe"));
 
             AdvancementHolder regenStone = Advancement.Builder.advancement()
                     .parent(silverDungeon)
@@ -333,7 +326,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.TASK, true, true, false)
                     .addCriterion("regen_stone", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.REGENERATION_STONE.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "regen_stone"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "regen_stone"));
 
             AdvancementHolder goldDungeon = Advancement.Builder.advancement()
                     .parent(regenStone)
@@ -343,7 +336,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.GOAL, true, true, false)
                     .addCriterion("kill_sun_spirit", KilledTrigger.TriggerInstance.playerKilledEntity(EntityPredicate.Builder.entity().of(entityGetter, AetherEntityTypes.SUN_SPIRIT.get())))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "gold_dungeon"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "gold_dungeon"));
 
             AdvancementHolder phoenixArmor = Advancement.Builder.advancement()
                     .parent(goldDungeon)
@@ -358,7 +351,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                     .addCriterion("phoenix_leggings", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.PHOENIX_LEGGINGS.get()))
                     .addCriterion("phoenix_boots", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.PHOENIX_BOOTS.get()))
                     .addCriterion("phoenix_gloves", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.PHOENIX_GLOVES.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "phoenix_armor"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "phoenix_armor"));
 
             AdvancementHolder obsidianArmor = Advancement.Builder.advancement()
                     .parent(phoenixArmor)
@@ -372,7 +365,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                     .addCriterion("obsidian_leggings", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.OBSIDIAN_LEGGINGS.get()))
                     .addCriterion("obsidian_boots", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.OBSIDIAN_BOOTS.get()))
                     .addCriterion("obsidian_gloves", InventoryChangeTrigger.TriggerInstance.hasItems(AetherItems.OBSIDIAN_GLOVES.get()))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "obsidian_armor"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "obsidian_armor"));
 
             AdvancementHolder aetherSleep = Advancement.Builder.advancement()
                     .parent(goldDungeon)
@@ -382,7 +375,7 @@ public class AetherAdvancementData extends AdvancementProvider {
                             null,
                             AdvancementType.CHALLENGE, true, true, true)
                     .addCriterion("aether_sleep", CriteriaTriggers.SLEPT_IN_BED.createCriterion(new PlayerTrigger.TriggerInstance(Optional.of(EntityPredicate.wrap(EntityPredicate.Builder.entity().located(LocationPredicate.Builder.inDimension(AetherDimensions.AETHER_LEVEL)))))))
-                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "aether_sleep"), existingFileHelper);
+                    .save(consumer, ResourceLocation.fromNamespaceAndPath(Aether.MODID, "aether_sleep"));
         }
     }
 

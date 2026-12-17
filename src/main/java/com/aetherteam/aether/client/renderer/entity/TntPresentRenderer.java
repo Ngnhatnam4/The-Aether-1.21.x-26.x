@@ -4,6 +4,7 @@ import com.aetherteam.aether.block.AetherBlocks;
 import com.aetherteam.aether.client.renderer.entity.state.TntPresentRenderState;
 import com.aetherteam.aether.entity.block.TntPresent;
 import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.block.BlockRenderDispatcher;
 import net.minecraft.client.renderer.entity.EntityRenderer;
@@ -11,7 +12,6 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.TntMinecartRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
-import net.minecraft.world.inventory.InventoryMenu;
 
 /**
  * [CODE COPY] - {@link net.minecraft.client.renderer.entity.TntRenderer}.
@@ -55,6 +55,6 @@ public class TntPresentRenderer extends EntityRenderer<TntPresent, TntPresentRen
     }
 
     public ResourceLocation getTextureLocation(TntPresentRenderState renderState) {
-        return InventoryMenu.BLOCK_ATLAS;
+        return TextureAtlas.LOCATION_BLOCKS;
     }
 }

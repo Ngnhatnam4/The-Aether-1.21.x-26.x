@@ -1,21 +1,28 @@
 package com.aetherteam.aether.data.resources.registries;
 
 import com.aetherteam.aether.Aether;
+import net.minecraft.client.resources.model.EquipmentClientInfo;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.item.equipment.EquipmentModel;
+import net.minecraft.world.item.equipment.EquipmentAsset;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 
 import java.util.function.BiConsumer;
 
 public class AetherEquipmentModels {
-    public static final ResourceLocation ZANITE = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "zanite");
-    public static final ResourceLocation GRAVITITE = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "gravitite");
-    public static final ResourceLocation NEPTUNE = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "neptune");
-    public static final ResourceLocation VALKYRIE = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "valkyrie");
-    public static final ResourceLocation PHOENIX = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "phoenix");
-    public static final ResourceLocation OBSIDIAN = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "obsidian");
-    public static final ResourceLocation SENTRY = ResourceLocation.fromNamespaceAndPath(Aether.MODID, "sentry");
+    public static final ResourceKey<EquipmentAsset> ZANITE = createId("zanite");
+    public static final ResourceKey<EquipmentAsset> GRAVITITE = createId("gravitite");
+    public static final ResourceKey<EquipmentAsset> NEPTUNE = createId("neptune");
+    public static final ResourceKey<EquipmentAsset> VALKYRIE = createId("valkyrie");
+    public static final ResourceKey<EquipmentAsset> PHOENIX = createId("phoenix");
+    public static final ResourceKey<EquipmentAsset> OBSIDIAN = createId("obsidian");
+    public static final ResourceKey<EquipmentAsset> SENTRY = createId("sentry");
 
-    public static void bootstrap(BiConsumer<ResourceLocation, EquipmentModel> output) {
+    private static ResourceKey<EquipmentAsset> createId(String name) {
+        return ResourceKey.create(EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath(Aether.MODID, name));
+    }
+
+    public static void bootstrap(BiConsumer<ResourceKey<EquipmentAsset>, EquipmentClientInfo> output) {
         output.accept(ZANITE, onlyHumanoid("zanite"));
         output.accept(GRAVITITE, onlyHumanoid("gravitite"));
         output.accept(NEPTUNE, onlyHumanoid("neptune"));
@@ -25,11 +32,11 @@ public class AetherEquipmentModels {
         output.accept(SENTRY, onlyHumanoidLeggings("sentry"));
     }
 
-    private static EquipmentModel onlyHumanoid(String name) {
-        return EquipmentModel.builder().addHumanoidLayers(ResourceLocation.fromNamespaceAndPath(Aether.MODID, name)).build();
+    private static EquipmentClientInfo onlyHumanoid(String name) {
+        return EquipmentClientInfo.builder().addHumanoidLayers(ResourceLocation.fromNamespaceAndPath(Aether.MODID, name)).build();
     }
 
-    private static EquipmentModel onlyHumanoidLeggings(String name) {
-        return EquipmentModel.builder().addLayers(EquipmentModel.LayerType.HUMANOID_LEGGINGS, EquipmentModel.Layer.leatherDyeable(ResourceLocation.fromNamespaceAndPath(Aether.MODID, name), false)).build();
+    private static EquipmentClientInfo onlyHumanoidLeggings(String name) {
+        return EquipmentClientInfo.builder().addLayers(EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS, EquipmentClientInfo.Layer.leatherDyeable(ResourceLocation.fromNamespaceAndPath(Aether.MODID, name), false)).build();
     }
 }
