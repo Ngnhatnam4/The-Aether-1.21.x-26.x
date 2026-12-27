@@ -11,6 +11,7 @@ import com.aetherteam.aether.client.particle.AetherParticleTypes;
 import com.aetherteam.aether.client.renderer.AetherOverlays;
 import com.aetherteam.aether.client.renderer.AetherRenderStateModifiers;
 import com.aetherteam.aether.client.renderer.AetherRenderers;
+import com.aetherteam.aether.client.renderer.AetherShaders;
 import com.aetherteam.aether.client.renderer.level.AetherRenderEffects;
 import com.aetherteam.aether.data.resources.registries.AetherDimensions;
 import com.aetherteam.aether.entity.AetherEntityTypes;
@@ -123,6 +124,7 @@ public class AetherClient {
         neoBus.addListener(AetherRenderers::addEntityLayers);
         neoBus.addListener(AetherRenderers::bakeModels);
         neoBus.addListener(AetherRenderEffects::registerRenderEffects);
+        neoBus.addListener(AetherShaders::registerShaders);
         neoBus.addListener(AetherRenderStateModifiers::registerRenderStateModifier);
     }
 
