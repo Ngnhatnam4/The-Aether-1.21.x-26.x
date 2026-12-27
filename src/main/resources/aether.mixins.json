@@ -49,6 +49,7 @@
     "client.ElytraLayerMixin",
     "client.LogoRendererMixin",
     "client.PauseScreenMixin",
+    "client.SkyRendererMixin",
     "client.SmithingScreenMixin",
     "client.SplashRendererMixin",
     "client.TippableArrowRendererMixin",
@@ -67,6 +68,7 @@
     "client.accessor.PlayerModelAccessor",
     "client.accessor.QuadrupedModelAccessor",
     "client.accessor.ScreenAccessor",
+    "client.accessor.SkyRendererAccessor",
     "client.accessor.SoundEngineAccessor",
     "client.accessor.TitleScreenAccessor",
     "client.optifine.BossHealthOverlayMixin"
