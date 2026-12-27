@@ -78,7 +78,8 @@ dependencies {
 
     include modImplementation("fuzs.forgeconfigapiport:forgeconfigapiport-fabric:${project.forge_config_version}")
 
-    modCompileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
+    // NOTE: no code on this branch imports ModMenu; re-enable with a 1.21.4 version if integration is added.
+    //modCompileOnly("com.terraformersmc:modmenu:${project.modmenu_version}")
 
     modCompileOnly("io.github.fabricators_of_create.Porting-Lib:extensions:3.1.0-fdrf.4+1.21.1") {
         transitive = false
@@ -95,19 +96,23 @@ dependencies {
     modLocalRuntime "maven.modrinth:debugutils:1.21-${project.debugutils_version}"
 
     modCompileOnly "mezz.jei:jei-${project.minecraft_version}-common-api:${project.jei_version}"
-    modCompileOnly "mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}"
+    // NOTE: the -fabric artifact has no 1.21.4 metadata on blamejared; common-api carries mezz.jei.api.* which is all the integration code imports.
+    //modCompileOnly "mezz.jei:jei-${project.minecraft_version}-fabric:${project.jei_version}"
 
     modCompileOnly "maven.modrinth:jade:${project.jade_version}"
     modCompileOnly "maven.modrinth:lootr:${project.lootr_version}"
 
 //    implementation fileTree(dir: 'libs', include: '*.jar')
 
-    modCompileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
-    modCompileOnly "me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}"
-    modCompileOnly "dev.architectury:architectury-fabric:${architectury_version}"
+    // NOTE: no code on this branch imports REI, Cloth Config, or Architectury; versions for 1.21.4 unverified. Re-enable if integration is added.
+    //modCompileOnly "me.shedaniel:RoughlyEnoughItems-fabric:${project.rei_version}"
+    //modCompileOnly "me.shedaniel.cloth:cloth-config-fabric:${cloth_config_version}"
+    //modCompileOnly "dev.architectury:architectury-fabric:${architectury_version}"
 }
 
 repositories {
+    // NOTE: local maven serves the fork-built nitrogen_internals until GitHub Packages is wired up.
+    mavenLocal()
     maven { url = "https://maven.blamejared.com" }
     maven { url = "https://maven.theillusivec4.top/" }
     maven { url = "https://cursemaven.com" }
@@ -183,7 +188,8 @@ publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = "https://maven.pkg.github.com/The-Aether-Team/The-Aether"
+            // NOTE: publishes to the fork's GitHub Packages; needs a token with write:packages (GITHUB_TOKEN in CI, or a PAT locally).
+            url = "https://maven.pkg.github.com/Ngnhatnam4/The-Aether-1.21.x-26.x"
             credentials {
                 username = System.getenv("GITHUB_ACTOR")
                 password = System.getenv("GITHUB_TOKEN")
