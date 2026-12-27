@@ -84,8 +84,8 @@ public class GlovesRenderer implements AccessoryRenderer {
             trimModel = playerModelAccessor.aether$getSlim() ? this.glovesTrimModelSlim : this.glovesTrimModel;
         }
 
-        AccessoryRenderer.followBodyRotations(reference.entity(), model);
-        AccessoryRenderer.followBodyRotations(reference.entity(), trimModel);
+        AccessoryPoseUtils.copyHumanoidPose(entityModel, model);
+        AccessoryPoseUtils.copyHumanoidPose(entityModel, trimModel);
 
         int color = IClientItemExtensions.of(stack).getDefaultDyeColor(stack);
         VertexConsumer vertexConsumer = multiBufferSource.getBuffer(RenderType.armorCutoutNoCull(texture));

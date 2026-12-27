@@ -25,5 +25,6 @@ runs/client
 runs/client/options.txt
 __pycache__
 logs
+build-audit.log
 src/generated/resources/.cache
 libs

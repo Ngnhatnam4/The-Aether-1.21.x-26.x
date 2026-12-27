@@ -97,9 +97,7 @@ public class ShieldOfRepulsionRenderer implements AccessoryRenderer {
                 texture = shield.getShieldOfRepulsionInactiveTexture();
             }
         }
-//        entityModel.copyPropertiesTo((EntityModel<S>) model);
-
-        AccessoryRenderer.followBodyRotations(reference.entity(), model);
+        AccessoryPoseUtils.copyHumanoidPose(entityModel, model);
         VertexConsumer consumer = ItemRenderer.getArmorFoilBuffer(buffer, shieldOfRepulsionRenderType(texture), false);
         model.renderToBuffer(poseStack, consumer, packedLight, OverlayTexture.NO_OVERLAY);
     }
