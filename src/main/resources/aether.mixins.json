@@ -13,6 +13,7 @@
     "common.EventHooksMixin",
     "common.LivingEntityMixin",
     "common.MobMixin",
+    "common.NetworkRegistryMixin",
     "common.PlayerMixin",
     "common.ServerPlayerMixin",
     "common.accessor.AbstractContainerMenuAccessor",

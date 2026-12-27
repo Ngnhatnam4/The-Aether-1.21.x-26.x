@@ -78,6 +78,27 @@
           "model": "aether:item/neptune_leggings_resin_trim"
         },
         "when": "minecraft:resin"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/neptune_leggings_zanite_trim"
+        },
+        "when": "aether:zanite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/neptune_leggings_gravitite_trim"
+        },
+        "when": "aether:gravitite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/neptune_leggings_golden_amber_trim"
+        },
+        "when": "aether:golden_amber"
       }
     ],
     "fallback": {

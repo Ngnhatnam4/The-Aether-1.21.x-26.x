@@ -78,6 +78,27 @@
           "model": "aether:item/gravitite_chestplate_resin_trim"
         },
         "when": "minecraft:resin"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/gravitite_chestplate_zanite_trim"
+        },
+        "when": "aether:zanite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/gravitite_chestplate_gravitite_trim"
+        },
+        "when": "aether:gravitite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/gravitite_chestplate_golden_amber_trim"
+        },
+        "when": "aether:golden_amber"
       }
     ],
     "fallback": {

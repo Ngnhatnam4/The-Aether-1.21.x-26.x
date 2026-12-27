@@ -71,6 +71,34 @@
           "model": "aether:item/obsidian_gloves_amethyst_trim"
         },
         "when": "minecraft:amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/obsidian_gloves_resin_trim"
+        },
+        "when": "minecraft:resin"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/obsidian_gloves_zanite_trim"
+        },
+        "when": "aether:zanite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/obsidian_gloves_gravitite_trim"
+        },
+        "when": "aether:gravitite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/obsidian_gloves_golden_amber_trim"
+        },
+        "when": "aether:golden_amber"
       }
     ],
     "fallback": {

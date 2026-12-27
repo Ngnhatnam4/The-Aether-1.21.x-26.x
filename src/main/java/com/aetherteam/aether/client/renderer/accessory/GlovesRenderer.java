@@ -132,7 +132,7 @@ public class GlovesRenderer implements AccessoryRenderer {
     private ResourceLocation getTrimTexture(ArmorTrim trim, ResourceKey<EquipmentAsset> assetId) {
         String suffix = trim.material().value().overrideArmorAssets().getOrDefault(assetId, trim.material().value().assetName());
         ResourceLocation pattern = trim.pattern().value().assetId();
-        return pattern.withPath(path -> "trims/entity/" + EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS.getSerializedName() + "/" + suffix + "_" + path);
+        return pattern.withPath(path -> "trims/entity/" + EquipmentClientInfo.LayerType.HUMANOID_LEGGINGS.getSerializedName() + "/" + path + "_" + suffix);
     }
 
     public <S extends HumanoidRenderState> void renderFirstPerson(ItemStack stack, PoseStack poseStack, MultiBufferSource buffer, int packedLight, AbstractClientPlayer player, HumanoidModel<?> humanoidModel, S renderState, HumanoidArm arm) {

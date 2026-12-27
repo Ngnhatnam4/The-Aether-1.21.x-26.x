@@ -131,6 +131,58 @@
           ]
         },
         "when": "minecraft:amethyst"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/leather_gloves_resin_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "minecraft:resin"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/leather_gloves_zanite_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "aether:zanite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/leather_gloves_gravitite_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "aether:gravitite"
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "aether:item/leather_gloves_golden_amber_trim",
+          "tints": [
+            {
+              "type": "minecraft:dye",
+              "default": -6265536
+            }
+          ]
+        },
+        "when": "aether:golden_amber"
       }
     ],
     "fallback": {

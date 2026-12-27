@@ -16,6 +16,8 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.numeric.UseDuration;
 import net.minecraft.client.renderer.item.properties.select.TrimMaterialProperty;
+import net.minecraft.client.renderer.special.BedSpecialRenderer;
+import net.minecraft.client.renderer.special.ChestSpecialRenderer;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -36,8 +38,8 @@ import java.util.Map;
 
 public class AetherModelData extends AetherModelProvider {
     private static final int DEFAULT_DYE_COLOR = -6265536;
-    private static final List<String> ARMOR_TRIM_MATERIALS = List.of("quartz", "iron", "netherite", "redstone", "copper", "gold", "emerald", "diamond", "lapis", "amethyst", "resin");
-    private static final List<String> GLOVES_TRIM_MATERIALS = List.of("quartz", "iron", "netherite", "redstone", "copper", "gold", "emerald", "diamond", "lapis", "amethyst");
+    private static final List<String> ARMOR_TRIM_MATERIALS = List.of("quartz", "iron", "netherite", "redstone", "copper", "gold", "emerald", "diamond", "lapis", "amethyst", "resin", "zanite", "gravitite", "golden_amber");
+    private static final List<String> GLOVES_TRIM_MATERIALS = List.of("quartz", "iron", "netherite", "redstone", "copper", "gold", "emerald", "diamond", "lapis", "amethyst", "resin", "zanite", "gravitite", "golden_amber");
 
     public AetherModelData(PackOutput output) {
         super(output, Aether.MODID);
@@ -503,8 +505,8 @@ public class AetherModelData extends AetherModelProvider {
         this.itemTreasureDoorwayDungeonBlock(AetherBlocks.TREASURE_DOORWAY_HELLFIRE_STONE.get(), AetherBlocks.HELLFIRE_STONE.get());
         this.itemTreasureDoorwayDungeonBlock(AetherBlocks.TREASURE_DOORWAY_LIGHT_HELLFIRE_STONE.get(), AetherBlocks.LIGHT_HELLFIRE_STONE.get());
 
-        this.lookalikeBlock(AetherBlocks.CHEST_MIMIC.get(), this.mcLoc("item/chest"));
-        this.lookalikeBlock(AetherBlocks.TREASURE_CHEST.get(), this.mcLoc("item/chest"));
+        this.chestItem(AetherBlocks.CHEST_MIMIC.get(), this.mcLoc("normal"));
+        this.chestItem(AetherBlocks.TREASURE_CHEST.get(), this.modLoc("treasure_chest"));
 
         this.itemBlock(AetherBlocks.PILLAR.get());
         this.itemBlock(AetherBlocks.PILLAR_TOP.get());
@@ -1053,13 +1055,13 @@ public class AetherModelData extends AetherModelProvider {
 
     private void chestMimic(Block block, Block dummyBlock) {
         String name = this.name(block);
-        this.saveModel("block/" + name, modelJson("minecraft:block/cube_all", null, textures("all", "minecraft:block/" + this.name(dummyBlock))));
+        this.saveModel("block/" + name, modelJson(null, null, textures("particle", "minecraft:block/" + this.name(dummyBlock))));
         this.horizontalFacingState(block, this.blockModel(name));
     }
 
     private void treasureChest(Block block, Block dummyBlock) {
         String name = this.name(block);
-        this.saveModel("block/" + name, modelJson("minecraft:block/cube_all", null, textures("all", this.texture("dungeon/", this.name(dummyBlock)).toString())));
+        this.saveModel("block/" + name, modelJson(null, null, textures("particle", this.texture("dungeon/", this.name(dummyBlock)).toString())));
         this.horizontalFacingState(block, this.blockModel(name));
     }
 
@@ -1118,17 +1120,8 @@ public class AetherModelData extends AetherModelProvider {
 
     private void bed(Block block, Block dummyBlock) {
         String name = this.name(block);
-        Map<String, String> textureMap = textures("all", this.texture("construction/", this.name(dummyBlock)).toString());
-        this.saveModel("block/" + name + "_head", modelJson("minecraft:block/cube_all", null, textureMap));
-        this.saveModel("block/" + name + "_foot", modelJson("minecraft:block/cube_all", null, textureMap));
-        JsonObject variants = new JsonObject();
-        int[] rotations = {0, 90, 180, 270};
-        String[] facings = {"north", "east", "south", "west"};
-        for (int i = 0; i < facings.length; i++) {
-            variants.add("facing=" + facings[i] + ",part=head", variant(this.blockModel(name + "_head"), null, rotations[i], null));
-            variants.add("facing=" + facings[i] + ",part=foot", variant(this.blockModel(name + "_foot"), null, rotations[i], null));
-        }
-        this.saveStates(block, variants);
+        this.saveModel("block/" + name, modelJson(null, null, textures("particle", this.texture("construction/", this.name(dummyBlock)).toString())));
+        this.singleState(block, this.blockModel(name));
     }
 
     private void frostedIce(Block block, Block baseBlock) {
@@ -1496,7 +1489,11 @@ public class AetherModelData extends AetherModelProvider {
     }
 
     private static ResourceKey<TrimMaterial> trimMaterialKey(String material) {
-        return ResourceKey.create(Registries.TRIM_MATERIAL, ResourceLocation.withDefaultNamespace(material));
+        ResourceLocation location = switch (material) {
+            case "zanite", "gravitite", "golden_amber" -> ResourceLocation.fromNamespaceAndPath(Aether.MODID, material);
+            default -> ResourceLocation.withDefaultNamespace(material);
+        };
+        return ResourceKey.create(Registries.TRIM_MATERIAL, location);
     }
 
     private void bowItem(Item item, String location) {
@@ -1604,7 +1601,11 @@ public class AetherModelData extends AetherModelProvider {
     private void bedItem(Block block, Block planks) {
         String name = this.name(block);
         this.saveModel("item/" + name, modelJson(this.mcLoc("item/template_bed").toString(), null, textures("particle", this.texture("construction/", this.name(planks)).toString())));
-        this.acceptItemModel(block.asItem(), ItemModelUtils.plainModel(this.modLoc("item/" + name)));
+        this.acceptItemModel(block.asItem(), ItemModelUtils.specialModel(this.modLoc("item/" + name), new BedSpecialRenderer.Unbaked(this.modLoc(name))));
+    }
+
+    private void chestItem(Block block, ResourceLocation texture) {
+        this.acceptItemModel(block.asItem(), ItemModelUtils.specialModel(this.mcLoc("item/chest"), new ChestSpecialRenderer.Unbaked(texture)));
     }
 
     private void itemLockedDungeonBlock(Block block, Block baseBlock) {
